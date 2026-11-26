@@ -444,3 +444,18 @@ body.approved-site{background:#20201c;color:#f7f1e8;font-family:Arial,sans-serif
 .rp-roll-total strong{font-size:27px;color:#ef4d1b}
 .dishInfo .rp-roll-summary{font-size:12px;color:#7b6250;line-height:1.5;margin:0 0 15px}
 .rp-roll-call{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;text-align:center}
+
+.roll-product .pic { position: relative; }
+.new-roll-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #aa3800;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  pointer-events: none;
+}
