@@ -47,24 +47,19 @@ const careersBlock = `
 <a class="rr-call" href="tel:+79874928568" aria-label="Позвонить по вакансии">☎ &nbsp;8 (987) 492-85-68</a>
 <img src="/api/careers-team.webp" alt="Команда поваров РопиРолл" loading="lazy" width="1672" height="941">
 </section>`;
+for (const key of ['news','combo']) {
+  assets['promo-'+key]={type:'image/png',b64:fs.readFileSync('ropiroll-'+key+'.png').toString('base64')};
+}
 const comboPromoBlock = `
 <style>
 #rr-combo-promo{max-width:1160px;margin:16px auto 22px;padding:0 12px;display:grid;gap:10px}
-#rr-combo-promo a{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(145deg,#fff8eb,#ffebd2);border:2px solid #f5d2ad;border-radius:22px;color:#14110f;text-decoration:none;padding:clamp(12px,3vw,30px);overflow:hidden}
+#rr-combo-promo a{display:block;overflow:hidden;border-radius:20px;text-decoration:none}
 #rr-combo-promo a:focus-visible{outline:3px solid #ff6500;outline-offset:3px}
-#rr-combo-promo .rr-news{min-height:clamp(125px,25vw,280px)}
-#rr-combo-promo .rr-news strong{font-size:clamp(23px,5vw,60px);font-weight:900;line-height:1.04;letter-spacing:-.03em}
-#rr-combo-promo .rr-arrow{display:inline-grid;place-items:center;background:#ff6500;color:#fff;border-radius:50%;width:clamp(36px,6vw,72px);aspect-ratio:1;font-size:clamp(24px,4vw,48px);font-weight:900;flex-shrink:0}
-#rr-combo-promo .rr-news .rr-arrow{margin-top:12px}
-#rr-combo-promo .rr-art{width:44%;max-width:390px;height:auto;flex-shrink:0}
-#rr-combo-promo .rr-combo-link{padding:clamp(8px,1.5vw,16px) clamp(12px,3vw,30px)}
-#rr-combo-promo .rr-combo-link strong{font-size:clamp(16px,3.5vw,38px);font-weight:900;line-height:1.1;flex:1}
-#rr-combo-promo .rr-combo-link svg{width:17%;max-width:120px;height:auto;flex-shrink:0}
+#rr-combo-promo img{display:block;width:100%;height:auto}
 </style>
 <section id="rr-combo-promo" aria-label="Новинки и комбо">
-<a class="rr-news" href="#menu" data-cat="Роллы"><div><strong>Новинки<br>в РопиРолл</strong><br><span class="rr-arrow" aria-hidden="true">→</span></div>
-<svg class="rr-art" viewBox="0 0 300 210" aria-hidden="true"><g stroke="#171311" stroke-width="5" stroke-linejoin="round"><path fill="#ff7900" d="M75 115 99 15 275 35 289 100 252 157Z"/><path fill="#e85b00" d="M99 15 120 46 275 35 289 100 252 157 75 115Z"/><path fill="#ffd28a" d="M214 108 246 40 254 43 230 114ZM228 116 267 51 275 55 245 124Z"/><rect x="76" y="59" width="147" height="112" rx="38" fill="#171311"/><rect x="96" y="89" width="108" height="66" rx="20" fill="#fff8eb"/><ellipse cx="149" cy="72" rx="72" ry="33" fill="#fff8eb"/><path fill="#ff6500" stroke="none" d="M99 76Q125 43 183 55L195 64Q168 92 116 87Z"/><path d="M124 58 144 84M147 52 166 78M170 53 187 68" stroke="#fff8eb" stroke-width="4"/><path d="M113 116q8-12 16 0m35 0q8-12 16 0" fill="none" stroke-linecap="round"/><path d="M139 128q12 8 24 0q-10 26-24 0" fill="#ff735b"/><path fill="#171311" d="M42 138 259 138 244 190 150 205 65 187Z"/><path fill="#ff7900" d="M42 138 15 164 112 181 150 146 190 176 284 147 259 138Z"/><path fill="none" stroke="#ff7900" d="M83 183q-18-17 4-17q20 0 11 20m90 3q-18-17 4-17q20 0 11 20"/></g><g stroke="#ff6500" stroke-width="9" stroke-linecap="round"><path d="M42 38 27 19M33 59 12 50M36 81 12 82"/></g></svg></a>
-<a class="rr-combo-link" href="#menu" data-cat="Комбо"><svg viewBox="0 0 120 78" aria-hidden="true"><g stroke="#171311" stroke-width="4" stroke-linejoin="round"><path fill="#ffce72" d="M12 32Q28 4 57 7L65 56Z"/><path fill="#f49a31" d="M12 32Q28 4 57 7L58 16Q31 14 19 39Z"/><circle fill="#e95222" cx="39" cy="30" r="6"/><circle fill="#e95222" cx="48" cy="44" r="6"/><rect fill="#171311" x="65" y="21" width="43" height="37" rx="12"/><ellipse fill="#fff8eb" cx="86" cy="24" rx="22" ry="12"/><ellipse fill="#ff6500" stroke="none" cx="86" cy="24" rx="13" ry="6"/><path fill="#ff7900" d="M6 48 60 60 114 47 105 68 60 76 16 65Z"/></g></svg><strong>Выбери своё комбо</strong><span class="rr-arrow" aria-hidden="true">→</span></a>
+<a href="#menu" data-cat="Роллы"><img src="/api/ropiroll-news.png" alt="Новинки в РопиРолл"></a>
+<a href="#menu" data-cat="Комбо"><img src="/api/ropiroll-combo.png" alt="Выбери своё комбо"></a>
 </section>`;
 assets.index.b64 = Buffer.from(fs.readFileSync('index-delivery.html', 'utf8')
   .replace('<section id="categories"', comboPromoBlock + '<section id="categories"')
@@ -110,6 +105,8 @@ const anchor = 'app.get("/api/logo",';
 if (!output.includes(anchor)) throw new Error('Не удалось добавить изображения');
 output = output.replace(anchor,
   'app.get("/api/combo-photo/:number", (req,res) => { const n=Number(req.params.number); if(!Number.isInteger(n)||n<1||n>8)return res.status(404).end(); return send(res,assets["combo-"+n],"no-cache"); });\n' +
+  'app.get("/api/ropiroll-news.png", (_req,res) => send(res,assets["promo-news"],"no-cache"));\n' +
+  'app.get("/api/ropiroll-combo.png", (_req,res) => send(res,assets["promo-combo"],"no-cache"));\n' +
   'app.get("/api/careers-team.webp", (_req,res) => send(res,assets["careers-team"],"no-cache"));\n' +
   'app.get("/api/fried-wings-new.jpeg", (_req,res) => send(res,assets["fried-wings-new"],"no-cache"));\n' +
   'app.get("/api/catalog-photo/:key", (req,res) => { const asset=assets["catalog-"+String(req.params.key)]; if(!asset)return res.status(404).end();return send(res,asset,"no-cache"); });\n' +
