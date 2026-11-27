@@ -49,28 +49,23 @@ const careersBlock = `
 </section>`;
 const comboPromoBlock = `
 <style>
-#rr-combo-promo{background:radial-gradient(ellipse at 80% 0%,#56200d 0%,#18100c 48%,#100d0b 100%);color:#fff;padding:34px 16px 38px;margin:20px 0 28px;overflow:hidden}
-#rr-combo-promo .rr-combo-inner{max-width:1160px;margin:auto}
-#rr-combo-promo .rr-combo-eyebrow{display:inline-block;background:#f65a21;padding:8px 18px;border-radius:40px;font-size:14px;font-weight:800;letter-spacing:.06em}
-#rr-combo-promo h2{font-size:clamp(34px,6vw,68px);line-height:1.04;letter-spacing:-.035em;margin:16px 0 8px;color:#fff;font-weight:900}
-#rr-combo-promo h2 em{font-style:normal;color:#ff672b}
-#rr-combo-promo .rr-combo-sub{font-size:clamp(15px,2.2vw,20px);color:#f8e4d6;margin:0 0 20px}
-#rr-combo-promo .rr-combo-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#rr-combo-promo .rr-combo-card{display:block;overflow:hidden;border-radius:15px;background:#fff4e7;border:1px solid #e9824b;transition:transform .2s}
-#rr-combo-promo .rr-combo-card:hover{transform:translateY(-3px)}
-#rr-combo-promo .rr-combo-card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
-#rr-combo-promo .rr-combo-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;flex-wrap:wrap}
-#rr-combo-promo .rr-combo-from{font-weight:900;font-size:clamp(22px,4vw,34px)}#rr-combo-promo .rr-combo-from strong{color:#ff682e}
-#rr-combo-promo .rr-combo-button{background:#f65a21;color:white;text-decoration:none;font-weight:800;padding:15px 25px;border-radius:13px}
-@media(max-width:650px){#rr-combo-promo{padding:27px 15px 30px;margin:12px 0 20px}#rr-combo-promo .rr-combo-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:12px;-webkit-overflow-scrolling:touch}#rr-combo-promo .rr-combo-card{flex:0 0 77%;scroll-snap-align:center}#rr-combo-promo .rr-combo-bottom{align-items:stretch}#rr-combo-promo .rr-combo-button{text-align:center;width:100%}}
+#rr-combo-promo{max-width:1160px;margin:16px auto 22px;padding:0 12px;display:grid;gap:10px}
+#rr-combo-promo a{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(145deg,#fff8eb,#ffebd2);border:2px solid #f5d2ad;border-radius:22px;color:#14110f;text-decoration:none;padding:clamp(12px,3vw,30px);overflow:hidden}
+#rr-combo-promo a:focus-visible{outline:3px solid #ff6500;outline-offset:3px}
+#rr-combo-promo .rr-news{min-height:clamp(125px,25vw,280px)}
+#rr-combo-promo .rr-news strong{font-size:clamp(23px,5vw,60px);font-weight:900;line-height:1.04;letter-spacing:-.03em}
+#rr-combo-promo .rr-arrow{display:inline-grid;place-items:center;background:#ff6500;color:#fff;border-radius:50%;width:clamp(36px,6vw,72px);aspect-ratio:1;font-size:clamp(24px,4vw,48px);font-weight:900;flex-shrink:0}
+#rr-combo-promo .rr-news .rr-arrow{margin-top:12px}
+#rr-combo-promo .rr-art{width:44%;max-width:390px;height:auto;flex-shrink:0}
+#rr-combo-promo .rr-combo-link{padding:clamp(8px,1.5vw,16px) clamp(12px,3vw,30px)}
+#rr-combo-promo .rr-combo-link strong{font-size:clamp(16px,3.5vw,38px);font-weight:900;line-height:1.1;flex:1}
+#rr-combo-promo .rr-combo-link svg{width:17%;max-width:120px;height:auto;flex-shrink:0}
 </style>
-<section id="rr-combo-promo" aria-labelledby="rr-combo-title"><div class="rr-combo-inner">
-<span class="rr-combo-eyebrow">НОВИНКИ В РОПИРОЛЛ</span>
-<h2 id="rr-combo-title">ВЫГОДНЫЕ <em>КОМБО</em></h2>
-<p class="rr-combo-sub">Любимые блюда вместе — ещё вкуснее и выгоднее!</p>
-<div class="rr-combo-gallery"><a href="#menu" data-cat="Комбо" class="rr-combo-card" aria-label="Комбо № 1"><img src="/api/combo-photo/1" alt="Комбо № 1" loading="lazy"></a><a href="#menu" data-cat="Комбо" class="rr-combo-card" aria-label="Комбо № 2"><img src="/api/combo-photo/2" alt="Комбо № 2" loading="lazy"></a><a href="#menu" data-cat="Комбо" class="rr-combo-card" aria-label="Комбо № 3"><img src="/api/combo-photo/3" alt="Комбо № 3" loading="lazy"></a><a href="#menu" data-cat="Комбо" class="rr-combo-card" aria-label="Комбо № 4"><img src="/api/combo-photo/4" alt="Комбо № 4" loading="lazy"></a><a href="#menu" data-cat="Комбо" class="rr-combo-card" aria-label="Комбо № 5"><img src="/api/combo-photo/5" alt="Комбо № 5" loading="lazy"></a><a href="#menu" data-cat="Комбо" class="rr-combo-card" aria-label="Комбо № 6"><img src="/api/combo-photo/6" alt="Комбо № 6" loading="lazy"></a><a href="#menu" data-cat="Комбо" class="rr-combo-card" aria-label="Комбо № 7"><img src="/api/combo-photo/7" alt="Комбо № 7" loading="lazy"></a><a href="#menu" data-cat="Комбо" class="rr-combo-card" aria-label="Комбо № 8"><img src="/api/combo-photo/8" alt="Комбо № 8" loading="lazy"></a></div>
-<div class="rr-combo-bottom"><span class="rr-combo-from">8 комбо-наборов · от <strong>450 ₽</strong></span><a class="rr-combo-button" href="#menu" data-cat="Комбо">Выбрать комбо →</a></div>
-</div></section>`;
+<section id="rr-combo-promo" aria-label="Новинки и комбо">
+<a class="rr-news" href="#menu" data-cat="Роллы"><div><strong>Новинки<br>в РопиРолл</strong><br><span class="rr-arrow" aria-hidden="true">→</span></div>
+<svg class="rr-art" viewBox="0 0 300 210" aria-hidden="true"><g stroke="#171311" stroke-width="5" stroke-linejoin="round"><path fill="#ff7900" d="M75 115 99 15 275 35 289 100 252 157Z"/><path fill="#e85b00" d="M99 15 120 46 275 35 289 100 252 157 75 115Z"/><path fill="#ffd28a" d="M214 108 246 40 254 43 230 114ZM228 116 267 51 275 55 245 124Z"/><rect x="76" y="59" width="147" height="112" rx="38" fill="#171311"/><rect x="96" y="89" width="108" height="66" rx="20" fill="#fff8eb"/><ellipse cx="149" cy="72" rx="72" ry="33" fill="#fff8eb"/><path fill="#ff6500" stroke="none" d="M99 76Q125 43 183 55L195 64Q168 92 116 87Z"/><path d="M124 58 144 84M147 52 166 78M170 53 187 68" stroke="#fff8eb" stroke-width="4"/><path d="M113 116q8-12 16 0m35 0q8-12 16 0" fill="none" stroke-linecap="round"/><path d="M139 128q12 8 24 0q-10 26-24 0" fill="#ff735b"/><path fill="#171311" d="M42 138 259 138 244 190 150 205 65 187Z"/><path fill="#ff7900" d="M42 138 15 164 112 181 150 146 190 176 284 147 259 138Z"/><path fill="none" stroke="#ff7900" d="M83 183q-18-17 4-17q20 0 11 20m90 3q-18-17 4-17q20 0 11 20"/></g><g stroke="#ff6500" stroke-width="9" stroke-linecap="round"><path d="M42 38 27 19M33 59 12 50M36 81 12 82"/></g></svg></a>
+<a class="rr-combo-link" href="#menu" data-cat="Комбо"><svg viewBox="0 0 120 78" aria-hidden="true"><g stroke="#171311" stroke-width="4" stroke-linejoin="round"><path fill="#ffce72" d="M12 32Q28 4 57 7L65 56Z"/><path fill="#f49a31" d="M12 32Q28 4 57 7L58 16Q31 14 19 39Z"/><circle fill="#e95222" cx="39" cy="30" r="6"/><circle fill="#e95222" cx="48" cy="44" r="6"/><rect fill="#171311" x="65" y="21" width="43" height="37" rx="12"/><ellipse fill="#fff8eb" cx="86" cy="24" rx="22" ry="12"/><ellipse fill="#ff6500" stroke="none" cx="86" cy="24" rx="13" ry="6"/><path fill="#ff7900" d="M6 48 60 60 114 47 105 68 60 76 16 65Z"/></g></svg><strong>Выбери своё комбо</strong><span class="rr-arrow" aria-hidden="true">→</span></a>
+</section>`;
 assets.index.b64 = Buffer.from(fs.readFileSync('index-delivery.html', 'utf8')
   .replace('<section id="categories"', comboPromoBlock + '<section id="categories"')
   .replace('</main>', careersBlock + '</main>')
