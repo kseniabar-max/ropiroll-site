@@ -22,6 +22,41 @@ const comboImageFiles = ["E70B47F5-09C1-40B7-B7C5-37E9CEBD286E.png","FA9F6F4B-1A
 comboImageFiles.forEach((filename,index)=>{assets['combo-'+(index+1)]={type:'image/png',b64:fs.readFileSync(filename).toString('base64')};});
 assets['careers-team'] = {type:'image/webp', b64:fs.readFileSync('assets/ropiroll-team.webp').toString('base64')};
 assets['fried-wings-new'] = {type:'image/jpeg', b64:fs.readFileSync('IMG_1036.jpeg').toString('base64')};
+const mothersDayOffers = [
+  ["combo", "Комбо «Мамин выходной» за 1 590 ₽. Пицца «4 сыра» 33 см и три ролла по 8 штук: «Гурман», «Грин бекон» и «Чикен хот»."],
+  ["gift", "Запечённый ролл «Классика с огурцом» в подарок при заказе от 2 500 ₽."]
+];
+for (const [key] of mothersDayOffers) {
+  assets["mothers-day-" + key] = {type: "image/webp", b64: fs.readFileSync("assets/mothers-day-" + key + ".webp").toString("base64")};
+}
+const mothersDayBlock = `
+<style>
+#rr-mothers-day {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px auto;align-items:start}
+#rr-mothers-day img {display:block;width:100%;height:auto;border-radius:16px}
+@media(max-width:680px){#rr-mothers-day {grid-template-columns:1fr;gap:12px}}
+</style>
+<template id="rr-mothers-day-template"><section id="rr-mothers-day" class="rp-container" aria-label="Акции ко Дню матери 29 ноября">
+${mothersDayOffers.map(([key, alt]) => '<img src="/api/mothers-day-' + key + '.webp" alt="' + alt + '">').join('\n')}
+</section></template>
+<script>
+(() => {
+  const template = document.getElementById("rr-mothers-day-template");
+  const start = Date.parse("2026-11-29T00:00:00+05:00");
+  const end = Date.parse("2026-11-30T00:00:00+05:00");
+  function update() {
+    const now = Date.now();
+    const visible = document.getElementById("rr-mothers-day");
+    if (now >= start && now < end) {
+      if (!visible) template.after(template.content.cloneNode(true));
+    } else if (visible) visible.remove();
+  }
+  update();
+  const now = Date.now();
+  if (now >= start && now < end) setTimeout(update, end - now);
+  window.addEventListener("pageshow", update);
+  document.addEventListener("visibilitychange", update);
+})();
+</script>`;
 const careersBlock = `
 <style>
 #rr-careers{max-width:1160px;margin:30px auto;padding:clamp(16px,3vw,28px);border:2px solid #f36b43;border-radius:28px;background:#fff7ef;color:#241d1a;box-sizing:border-box;font-family:inherit}
@@ -62,6 +97,7 @@ const comboPromoBlock = `
 <a href="#menu" data-cat="Комбо"><img src="/api/ropiroll-combo.png" alt="Выбери своё комбо"></a>
 </section>`;
 assets.index.b64 = Buffer.from(fs.readFileSync('index-delivery.html', 'utf8')
+  .replace('<div class="rp-benefits rp-container">', mothersDayBlock + '<div class="rp-benefits rp-container">')
   .replace('<section id="categories"', comboPromoBlock + '<section id="categories"')
   .replace('</main>', careersBlock + '</main>')
   .replace(/\/(style\.css|app\.js)\?v=[^"']+/g, '/$1?v=' + assetVersion))
@@ -107,6 +143,7 @@ output = output.replace(anchor,
   'app.get("/api/combo-photo/:number", (req,res) => { const n=Number(req.params.number); if(!Number.isInteger(n)||n<1||n>8)return res.status(404).end(); return send(res,assets["combo-"+n],"no-cache"); });\n' +
   'app.get("/api/ropiroll-news.png", (_req,res) => send(res,assets["promo-news"],"no-cache"));\n' +
   'app.get("/api/ropiroll-combo.png", (_req,res) => send(res,assets["promo-combo"],"no-cache"));\n' +
+  mothersDayOffers.map(([key]) => 'app.get("/api/mothers-day-' + key + '.webp", (_req,res) => send(res,assets["mothers-day-' + key + '"],"no-cache"));\n').join('') +
   'app.get("/api/careers-team.webp", (_req,res) => send(res,assets["careers-team"],"no-cache"));\n' +
   'app.get("/api/fried-wings-new.jpeg", (_req,res) => send(res,assets["fried-wings-new"],"no-cache"));\n' +
   'app.get("/api/catalog-photo/:key", (req,res) => { const asset=assets["catalog-"+String(req.params.key)]; if(!asset)return res.status(404).end();return send(res,asset,"no-cache"); });\n' +
