@@ -12,6 +12,16 @@ export function registerOrders(app, catalog) {
     requireTLS: port !== 465, auth: {user, pass},
     connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000
   });
+  function logMailError(stage, error) {
+    // Log only transport codes. SMTP responses can contain mailbox addresses.
+    const code = String(error?.code || 'UNKNOWN').replace(/[^A-Z0-9_]/g,'').slice(0,32);
+    const status = Number(error?.responseCode) || 0;
+    console.error('ORDER_MAIL', stage, code, status);
+  }
+  if (mail) {
+    mail.verify().then(() => console.info('ORDER_MAIL connection OK'))
+      .catch(error => logMailError('connection', error));
+  }
   const pending = new Map();
   const attempts = new Map();
   setInterval(() => {
@@ -58,7 +68,8 @@ export function registerOrders(app, catalog) {
       const result = await entry.delivery;
       if (!result.accepted?.length) throw new Error('Mail rejected');
       res.json({sent:true,number:requestId.slice(0,8).toUpperCase()});
-    } catch {
+    } catch (error) {
+      logMailError('send', error);
       pending.delete(requestId);
       res.sendStatus(503);
     }
