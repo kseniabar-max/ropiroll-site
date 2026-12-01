@@ -11,9 +11,11 @@ function replaceOnce(source, before, after) {
 
 const runtime = 'generated-site/server-delivery-live.js';
 let server = fs.readFileSync(runtime,'utf8');
-const assetMatch = server.match(/const assets = (\{.*\});/);
-if (!assetMatch) throw new Error('Missing generated site assets');
-const assets = JSON.parse(assetMatch[1]);
+const declaration = 'const assets = ';
+const start = server.indexOf(declaration);
+const end = server.indexOf('\n', start);
+if (start < 0 || end < 0) throw new Error('Missing generated site assets');
+const assets = JSON.parse(server.slice(start+declaration.length,end).trimEnd().replace(/;$/, ''));
 const readAsset = name => Buffer.from(assets[name].b64,'base64').toString('utf8');
 const encode = source => Buffer.from(source).toString('base64');
 const options = fs.readFileSync('order-options.js','utf8');
@@ -29,7 +31,7 @@ script += fs.readFileSync('cart.js','utf8');
 assets.js.b64 = encode(script);
 const version = createHash('sha256').update(script).digest('hex').slice(0,16);
 assets.index.b64 = encode(readAsset('index').replace(/\/app\.js\?v=[^"']+/g,'/app.js?v='+version));
-server = server.slice(0,assetMatch.index)+'const assets = '+JSON.stringify(assets)+';'+server.slice(assetMatch.index+assetMatch[0].length);
+server = server.slice(0,start)+declaration+JSON.stringify(assets)+';'+server.slice(end);
 const disabledRoute = 'app.all("/api/order", (_req,res) => res.status(405).json({error:"Заказы принимаются только по телефону",phone:"+79632375357"}));';
 server = replaceOnce(server,disabledRoute,'import {registerOrders} from "../orders.js";\nregisterOrders(app,'+JSON.stringify(catalog)+');');
 fs.writeFileSync(runtime,server);
