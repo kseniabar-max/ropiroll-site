@@ -206,6 +206,16 @@ for (const {photo, ...roll} of newRolls) {
   catalogRealPhotos[roll.name] = photo;
   if (roll.cat === 'Холодные роллы') bakeableRollNames.add(roll.name);
 }
+const updatedRollPrices = {
+  "Филадельфия с сыром": 482,
+  "Филадельфия с огурцом": 455,
+  "Канада": 589
+};
+menu.forEach(p => {
+  if (updatedRollPrices[p.name] !== undefined) {
+    p.price = updatedRollPrices[p.name];
+  }
+});
 
 menu.splice(menu.findIndex(p=>p.cat==='Сеты'),0,...[{"id":9601,"cat":"Сеты","name":"Большая компания","price":3579,"weight":"80 шт.","ingredients":"Филадельфия с сыром, Гурман, Грин бекон, Калифорния краб, Чикен Кранч, Чикен Спайси, Эби хот, Чикен хот, Унаги хот, Огненный Лосось","pic":"🍱","isNew":true},{"id":9602,"cat":"Сеты","name":"Морской пир","price":4045,"weight":"80 шт.","ingredients":"Филадельфия с огурцом, Эби Грин, Иосси, Канада, Калифорния с креветкой, Грин лосось, Дракон, Крем ролл с креветкой, Фиш хот, Мидийный","pic":"🍱","isNew":true},{"id":9603,"cat":"Сеты","name":"Темпура-пати","price":1800,"weight":"40 шт.","ingredients":"Чикен хот, Фиш хот, Эби хот, Мидийный, Унаги хот","pic":"🍱","isNew":true},{"id":9604,"cat":"Сеты","name":"Морская шестёрка","price":2579,"weight":"48 шт.","ingredients":"Иосси, Филадельфия с огурцом, Канада, Креветка Спайси, Мидийный, Эби Грин","pic":"🍱","isNew":true},{"id":9605,"cat":"Сеты","name":"Спайси Биг","price":3183,"weight":"64 шт.","ingredients":"Чикен Спайси, Иосси, Чикен Кранч, Калифорния краб, Эби Грин, Креветка Спайси, Огненный Лосось, Филадельфия с сыром","pic":"🍱","isNew":true},{"id":9606,"cat":"Сеты","name":"Ропи Микс","price":2135,"weight":"48 шт.","ingredients":"Филадельфия с сыром, Эби Грин, Калифорния краб, Гурман, Чикен Кранч, Чикен Спайси","pic":"🍱","isNew":true}]);
 Object.assign(catalogRealPhotos,{"Большая компания":"new-set-1","Морской пир":"new-set-2","Темпура-пати":"new-set-3","Морская шестёрка":"new-set-4","Спайси Биг":"new-set-5","Ропи Микс":"new-set-6"});
