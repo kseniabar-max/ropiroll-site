@@ -132,6 +132,10 @@ for (const key of ['shrimp','strips','calamari','onion','sprite']) {
 for (const key of ["iossi-20261126", "shrimp-spicy-20261126", "mussel-20261126", "fire-salmon-20261126", "chicken-crunch-20261126", "chicken-spicy-20261126", "ebi-green-20261126", "fish-hot-20261031","ebi-hot-20261031","chicken-hot-20261031","unagi-hot-20261031"]) { assets["catalog-"+key]={type:"image/webp",b64:fs.readFileSync("catalog-photos/"+key+".webp").toString("base64")}; }
 for (const key of ["set-more-love-20261028","set-spring-20261028","set-assorti-20261028","set-mexico-20261028","set-fish-20261028","set-sea-gifts-20261028","set-hot-20261028","set-men-20261028","set-classic-20261028","set-evening-20261028","classic-eel-20261026", "chicken-bbq-20261023", "volcano-20261022", "tatar", "pizza-caesar", "bavarian", "hawaiian", "carpaccio", "super-meat", "hunter", "pepperoni", "salmon", "mushroom", "margherita", "four-cheeses", "caesar-shrimp", "caesar-chicken", "set-california", "shawarma-cheese", "shawarma-thai", "shawarma-long"]) { assets['catalog-'+key]={type:'image/webp',b64:fs.readFileSync('catalog-photos/'+key+'.webp').toString('base64')}; }
 
+for (const key of ["euphoria-20261209","nirvana-20261209","chicken-cheese-20261209","ebi-takuan-20261209","three-oceans-20261209","classic-tuna-20261209","pizza-tom-yum-chicken-20261209"]) {
+  assets['catalog-'+key] = {type:'image/webp',b64:fs.readFileSync('catalog-photos/'+key+'.webp').toString('base64')};
+}
+
 for (const [i,file] of ["3DBDF2C4-DF29-4291-804D-6AFD28E0C499.jpeg","8902F0E1-808F-4998-A7AB-EA0FB973E0F9.jpeg","A1939D49-64ED-46AE-8028-90E2EEAC8FA5.jpeg","E7BAE641-C9C3-4D59-A4E8-123D45FC1B18.jpeg","C6520AD9-D4F2-49AA-BCC4-ABB1E82A05BB.jpeg","8CFFDDB1-8A9D-4BF1-BB7D-3EEFB311FEA3.png"].entries()) { assets['catalog-new-set-'+(i+1)]={type:file.endsWith('.png')?'image/png':'image/jpeg',b64:fs.readFileSync(file).toString('base64')}; }
 let output = source.slice(0, found.index) +
   'const assets = ' + JSON.stringify(assets) +

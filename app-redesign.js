@@ -206,6 +206,25 @@ for (const {photo, ...roll} of newRolls) {
   catalogRealPhotos[roll.name] = photo;
   if (roll.cat === 'Холодные роллы') bakeableRollNames.add(roll.name);
 }
+// Декабрьские новинки: фото и составы из техкарт, цены из розничного прайса.
+const decemberMenu = [
+  {"id":9701,"name":"Эйфория","price":899,"cat":"Холодные роллы","weight":"8 шт. · ~375 г","ingredients":"Рис, творожный сыр, авокадо, лосось, масаго.","photo":"euphoria-20261209"},
+  {"id":9702,"name":"Нирвана","price":329,"cat":"Холодные роллы","weight":"8 шт. · ~260 г","ingredients":"Рис, нори, огурец, творожный сыр, снежный краб, масаго, авокадо.","photo":"nirvana-20261209"},
+  {"id":9703,"name":"Чикен Чиз","price":369,"cat":"Горячие роллы","weight":"8 шт. · ~270 г","ingredients":"Рис, нори, копчёная куриная грудка, творожный сыр, дайкон, сырная шапочка, соус BBQ.","photo":"chicken-cheese-20261209"},
+  {"id":9704,"name":"Эби Такуан","price":399,"cat":"Холодные роллы","weight":"8 шт. · ~250 г","ingredients":"Рис, нори, творожный сыр, креветка в темпуре, дайкон, соус спайси, кунжут.","photo":"ebi-takuan-20261209"},
+  {"id":9705,"name":"Три океана","price":599,"cat":"Холодные роллы","weight":"8 шт. · ~270 г","ingredients":"Рис, нори, творожный сыр, огурец, угорь, тунец, лосось, соус унаги.","photo":"three-oceans-20261209"},
+  {"id":9706,"name":"Классический с тунцом","price":219,"cat":"Роллы классика","weight":"8 шт. · ~140 г","ingredients":"Рис, нори, тунец.","photo":"classic-tuna-20261209"},
+  {"id":9707,"name":"Пицца Том Ям Чикен","price":799,"cat":"Пицца","weight":"33 см","ingredients":"Тесто, соус Том Ям, моцарелла, курица, шампиньоны, томаты черри, репчатый и зелёный лук.","photo":"pizza-tom-yum-chicken-20261209"}
+];
+for (const {photo, ...dish} of decemberMenu) {
+  catalogRealPhotos[dish.name] = photo;
+  const isPizza = dish.cat === 'Пицца';
+  const position = menu.findIndex(p => isPizza ? p.cat === 'Пицца' : p.id === 9101);
+  const item = {...dish, isNew: true, pic: isPizza ? '🍕' : '🍣'};
+  if (position === -1) menu.push(item);
+  else menu.splice(position, 0, item);
+  if (dish.cat === 'Холодные роллы' || dish.cat === 'Роллы классика') bakeableRollNames.add(dish.name);
+}
 const updatedRollPrices = {
   "Филадельфия с сыром": 482,
   "Филадельфия с огурцом": 455,
