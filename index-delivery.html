@@ -142,18 +142,37 @@ html{scroll-behavior:smooth}
 .approved-site .rp-legal-panel a:hover,.approved-site .rp-legal-panel a:focus-visible{color:#e85a2c!important}
 .approved-site .rp-legal-details summary:focus-visible,.approved-site .rp-legal-panel a:focus-visible{outline:2px solid #f35a21;outline-offset:-3px}
 @media(max-width:600px){.approved-site .rp-legal-details{margin:0 auto 14px}.approved-site .rp-legal-details summary{padding:12px 14px}.approved-site .rp-legal-panel{padding:4px 14px 10px}}
-</style></head>
+</style>
+<style id="rr-delivery-styles">
+#delivery.rr-delivery{scroll-margin-top:96px;margin:12px auto 28px;color:#332015}
+.rr-delivery-panel{background:linear-gradient(112deg,#fff1de,#fffaf3 83%);border:1px solid #efd6c0;border-radius:22px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}
+.rr-delivery-head .rp-kicker{color:#953d1b;margin-bottom:5px}
+.rr-delivery-head h2{color:#2c1a11;font-size:clamp(26px,4vw,36px);line-height:1.04;margin:0}
+.rr-delivery-controls label{display:block;color:#624733;font-size:14px;font-weight:650;margin-bottom:5px}
+.rr-delivery-controls select{width:100%;min-height:44px;background:white;color:#352216;border:1px solid #bf8a65;border-radius:10px;padding:8px 11px;font-size:16px;font-family:inherit}
+.rr-delivery-controls select:focus-visible,.rr-delivery-controls summary:focus-visible{outline:2px solid #9a3410;outline-offset:3px}
+#rr-delivery-result{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding:9px 12px;background:#fffaf6;border-radius:10px;color:#512f20;font-size:14px}
+#rr-delivery-result strong{color:#a63611;font-size:18px}
+#rr-delivery-result[hidden],#rr-delivery-call[hidden]{display:none}
+#rr-delivery-call,.rr-delivery-controls summary{color:#953211;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.rr-delivery-controls details{margin-top:8px;font-size:14px}
+.rr-delivery-controls summary{cursor:pointer;padding:4px 0}
+.rr-delivery-controls ul{margin:8px 0 0;padding-left:22px;line-height:1.45}
+.rr-delivery-controls li+li{margin-top:5px}
+@media(max-width:600px){#delivery.rr-delivery{margin:8px auto 20px;scroll-margin-top:82px}.rr-delivery-panel{padding:14px 16px;grid-template-columns:1fr;gap:10px}.rr-delivery-head .rp-kicker{font-size:10px}.rr-delivery-head h2{font-size:26px}}
+</style>
+</head>
 <body class="approved-site">
 <noscript><div><img src="https://mc.yandex.ru/watch/114746735" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <header class="rp-top">
 <a href="#home" class="rp-brand" aria-label="РопиРолл — главная">
 <img src="/api/logo?v=31" alt="РопиРолл">
 <span><span class="rp-brandname"><b>РОПИ</b>РОЛЛ</span><span class="rp-brandline">ПИЦЦА · РОЛЛЫ</span></span></a>
-<nav class="rp-nav"><a href="#menu" data-cat="Все меню">Меню</a><a href="#categories">Категории</a><a href="#story">О нас</a><a href="#contacts">Контакты</a></nav>
+<nav class="rp-nav"><a href="#menu" data-cat="Все меню">Меню</a><a href="#categories">Категории</a><a href="#delivery">Доставка</a><a href="#story">О нас</a><a href="#contacts">Контакты</a></nav>
 <a class="rp-head-phone" href="tel:+79632375357">+7 (963) 237-53-57</a>
 <a class="rp-circle" href="tel:+79632375357" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3a4 4 0 0 1-4 4A17 17 0 0 1 3 7a4 4 0 0 1 4-4z"/></svg></a>
 <button class="rp-circle rp-menu-trigger" type="button" aria-label="Открыть меню" aria-expanded="false" onclick="let m=document.getElementById('mobileNav');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-<nav class="rp-mobile-nav" id="mobileNav"><a href="#home">Главная</a><a href="#menu" data-cat="Все меню">Все позиции</a><a href="#categories">Категории</a><a href="#story">О нас</a><a href="#contacts">Контакты</a><a href="tel:+79632375357">Позвонить</a></nav>
+<nav class="rp-mobile-nav" id="mobileNav"><a href="#home">Главная</a><a href="#menu" data-cat="Все меню">Все позиции</a><a href="#categories">Категории</a><a href="#delivery">Доставка</a><a href="#story">О нас</a><a href="#contacts">Контакты</a><a href="tel:+79632375357">Позвонить</a></nav>
 </header>
 <main>
 <section id="home" class="rp-hero">
@@ -190,8 +209,35 @@ html{scroll-behavior:smooth}
 <a href="#menu" class="rp-category" data-cat="Дополнение"><strong>Дополнение</strong><span>→</span></a>
 </div>
 </section>
-<section id="story" class="rp-story rp-container"><div><span class="rp-kicker">О РОПИРОЛЛ</span><h2>Вкусные моменты<br>становятся ближе</h2><p>Готовим пиццу и роллы из свежих ингредиентов и с любовью к вкусу.</p></div><img class="rp-mascot" src="/api/rr-mascot.webp?v=20261020" alt="Маленький Ропи"></section>
 <section id="menu" class="rp-catalog" hidden aria-label="Полное меню РопиРолл"><div class="rp-container"><a class="rp-back" href="#categories">← Назад к категориям</a><span class="rp-kicker">ЭЛЕКТРОННОЕ МЕНЮ</span><h2>Наши блюда</h2><p>Посмотрите составы и цены, а затем позвоните для заказа.</p><div id="filters" class="filters" role="tablist" aria-label="Разделы меню"></div><div id="products" class="products"></div></div></section>
+
+<section id="delivery" class="rp-container rr-delivery" aria-labelledby="rr-delivery-title">
+ <div class="rr-delivery-panel">
+  <div class="rr-delivery-head"><span class="rp-kicker">ДОСТАВКА РОПИРОЛЛ</span><h2 id="rr-delivery-title">Куда везём?</h2></div>
+  <div class="rr-delivery-controls">
+   <label for="rr-delivery-town">Населённый пункт</label>
+   <select id="rr-delivery-town"><option value="">Выберите населённый пункт</option><option data-fee="100" data-free="2000">Осоргино</option>
+<option data-fee="150" data-free="3000">Дубрава</option>
+<option data-fee="150" data-free="3000">Таптыково</option>
+<option data-fee="150" data-free="3000">Енгалышево</option>
+<option data-fee="150" data-free="3000">Кляшево</option>
+<option data-fee="250" data-free="4000">Нижегородка</option>
+<option data-fee="300" data-free="4000">Зубово</option>
+<option data-fee="" data-free="">Фомичево</option>
+<option data-fee="" data-free="">Булгаково</option></select>
+   <div id="rr-delivery-result" role="status" aria-atomic="true" hidden>
+    <strong id="rr-delivery-fee"></strong><span id="rr-delivery-free"></span>
+    <a id="rr-delivery-call" href="tel:+79632375357" hidden>Уточнить по телефону</a>
+   </div>
+   <details><summary>Посмотреть все тарифы</summary><ul><li><strong>Осоргино</strong>: 100 ₽, бесплатно от 2 000 ₽.</li>
+<li><strong>Дубрава, Таптыково, Енгалышево, Кляшево</strong>: 150 ₽, бесплатно от 3 000 ₽.</li>
+<li><strong>Нижегородка</strong>: 250 ₽, бесплатно от 4 000 ₽.</li>
+<li><strong>Зубово</strong>: 300 ₽, бесплатно от 4 000 ₽.</li>
+<li><strong>Фомичево и Булгаково</strong>: стоимость зависит от погоды. Уточнит оператор.</li></ul></details>
+  </div>
+ </div>
+</section>
+<section id="story" class="rp-story rp-container"><div><span class="rp-kicker">О РОПИРОЛЛ</span><h2>Вкусные моменты<br>становятся ближе</h2><p>Готовим пиццу и роллы из свежих ингредиентов и с любовью к вкусу.</p></div><img class="rp-mascot" src="/api/rr-mascot.webp?v=20261020" alt="Маленький Ропи"></section>
 </main>
 <footer id="contacts" class="rp-container">
 <div class="rp-contacts">
@@ -257,6 +303,29 @@ html{scroll-behavior:smooth}
  window.addEventListener('resize',update);
  window.addEventListener('pageshow',update);
  update();
+})();
+</script>
+
+<script>
+(function(){
+ const town=document.getElementById('rr-delivery-town');
+ const result=document.getElementById('rr-delivery-result');
+ const fee=document.getElementById('rr-delivery-fee');
+ const free=document.getElementById('rr-delivery-free');
+ const call=document.getElementById('rr-delivery-call');
+ const rub=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+ function showDelivery(){
+   const selected=town.selectedOptions[0];
+   result.hidden=!town.value;
+   if(result.hidden)return;
+   const fixed=!!selected.dataset.fee;
+   fee.textContent=fixed?'Доставка '+rub(selected.dataset.fee):'Стоимость зависит от погоды';
+   free.textContent=fixed?'Бесплатно при заказе от '+rub(selected.dataset.free):'Стоимость уточнит оператор.';
+   call.hidden=fixed;
+ }
+ town.addEventListener('change',showDelivery);
+ window.addEventListener('pageshow',showDelivery);
+ showDelivery();
 })();
 </script>
 </body></html>
