@@ -79,8 +79,8 @@ for(const name of ["Тортилья с лососем", "Тортилья с к
  if(cold&&hot){hotTortillaVariants.set(name,hot);menu.splice(menu.indexOf(hot),1);}
 }
 function canHeatTortilla(p){return hotTortillaVariants.has(p.name)}
-function preparationOptions(p){return canHeatTortilla(p)?[['cold','Холодная','Классическая подача'],['hot','Горячая','В кляре · +50 ₽']]:[['cold',canBakeSet(p)?'Обычный':'Холодный','Классическая подача'],['baked','Запечённый','Под шапочкой · +'+preparationSurcharge(p)+' ₽']]}
-function preparationNote(p){return canHeatTortilla(p)?'Можно приготовить горячей +50 ₽':'Можно запечь под шапочкой +'+preparationSurcharge(p)+' ₽'}
+function preparationOptions(p){return canHeatTortilla(p)?[['cold','Холодная','Классическая подача'],['hot','Горячая','В кляре · +'+preparationSurcharge(p)+' ₽']]:[['cold',canBakeSet(p)?'Обычный':'Холодный','Классическая подача'],['baked','Запечённый','Под шапочкой · +'+preparationSurcharge(p)+' ₽']]}
+function preparationNote(p){return canHeatTortilla(p)?'Можно приготовить горячей +'+preparationSurcharge(p)+' ₽':'Можно запечь под шапочкой +'+preparationSurcharge(p)+' ₽'}
 function selectedPreparationLabel(p,warm){return canHeatTortilla(p)?(warm?'горячая':'холодная'):(warm?'запечённый под шапочкой':ordinaryPreparationLabel(p))}
 
 /* Classic rolls: one card with independent filling and preparation choices. */
@@ -154,7 +154,11 @@ const rollBakeSurcharge=50;
 const setBakeSurcharge=350;
 function canBakeSet(p){return p.cat==='Сеты'&&setPreparationVariants.has(p.name)&&Number.isFinite(p.price)}
 function canChoosePreparation(p){return canHeatTortilla(p)||canBakeRoll(p)||canBakeSet(p)}
-function preparationSurcharge(p){return canBakeSet(p)?((rpSetBakedPrice[p.name]||p.price+150)-p.price):rollBakeSurcharge}
+function preparationSurcharge(p){
+  if(canHeatTortilla(p))return hotTortillaVariants.get(p.name).price-p.price;
+  if(canBakeSet(p))return (rpSetBakedPrice[p.name]??p.price+150)-p.price;
+  return (rpRetainedBakedRollPrices.get(p.name)??p.price+rollBakeSurcharge)-p.price;
+}
 function ordinaryPreparationLabel(p){return canHeatTortilla(p)?'холодная':canBakeSet(p)?'обычный':'холодный'}
 function canBakeRoll(p){return ['Холодные роллы','Роллы классика'].includes(p.cat)&&bakeableRollNames.has(p.name)&&Number.isFinite(p.price)}
 function rollPreparationPrice(p,baked=false){return p.price+(baked?preparationSurcharge(p):0)}
@@ -239,6 +243,101 @@ menu.forEach(p => {
 
 menu.splice(menu.findIndex(p=>p.cat==='Сеты'),0,...[{"id":9601,"cat":"Сеты","name":"Большая компания","price":3579,"weight":"80 шт.","ingredients":"Филадельфия с сыром, Гурман, Грин бекон, Калифорния краб, Чикен Кранч, Чикен Спайси, Эби хот, Чикен хот, Унаги хот, Огненный Лосось","pic":"🍱","isNew":true},{"id":9602,"cat":"Сеты","name":"Морской пир","price":4045,"weight":"80 шт.","ingredients":"Филадельфия с огурцом, Эби Грин, Иосси, Канада, Калифорния с креветкой, Грин лосось, Дракон, Крем ролл с креветкой, Фиш хот, Мидийный","pic":"🍱","isNew":true},{"id":9603,"cat":"Сеты","name":"Темпура-пати","price":1800,"weight":"40 шт.","ingredients":"Чикен хот, Фиш хот, Эби хот, Мидийный, Унаги хот","pic":"🍱","isNew":true},{"id":9604,"cat":"Сеты","name":"Морская шестёрка","price":2579,"weight":"48 шт.","ingredients":"Иосси, Филадельфия с огурцом, Канада, Креветка Спайси, Мидийный, Эби Грин","pic":"🍱","isNew":true},{"id":9605,"cat":"Сеты","name":"Спайси Биг","price":3183,"weight":"64 шт.","ingredients":"Чикен Спайси, Иосси, Чикен Кранч, Калифорния краб, Эби Грин, Креветка Спайси, Огненный Лосось, Филадельфия с сыром","pic":"🍱","isNew":true},{"id":9606,"cat":"Сеты","name":"Ропи Микс","price":2135,"weight":"48 шт.","ingredients":"Филадельфия с сыром, Эби Грин, Калифорния краб, Гурман, Чикен Кранч, Чикен Спайси","pic":"🍱","isNew":true}]);
 Object.assign(catalogRealPhotos,{"Большая компания":"new-set-1","Морской пир":"new-set-2","Темпура-пати":"new-set-3","Морская шестёрка":"new-set-4","Спайси Биг":"new-set-5","Ропи Микс":"new-set-6"});
+// Розничный прайс от 13.12.2026. Сохранены цены запечённых роллов и классики.
+const rpRetainedBakedRollPrices = new Map([
+  ["Филадельфия с сыром",532],
+  ["Филадельфия с огурцом",505],
+  ["Канада",639],
+  ["Ролл чиз",430],
+  ["Дракон",480],
+  ["Ролл Грин лосось",450],
+  ["Ролл Грин бекон",430],
+  ["Гурман",430],
+  ["Крем ролл с креветкой",460],
+  ["Ролл бекон",450],
+  ["Калифорния с лососем",450],
+  ["Калифорния краб",400],
+  ["Калифорния с креветкой",400],
+  ["Иосси",710],
+  ["Креветка Спайси",440],
+  ["Огненный Лосось",545],
+  ["Чикен Кранч",400],
+  ["Эби Грин",540]
+]);
+for (const [name, prices] of new Map([
+  ["Пицца Грибной изыск",{"base":642}],
+  ["Пицца Баварская",{"base":696}],
+  ["Пепперони",{"base":642}],
+  ["Пицца Цезарь",{"base":631}],
+  ["Пицца 4 сыра",{"base":696}],
+  ["Пицца Татарская",{"base":589}],
+  ["Пицца Карпаччо",{"base":621}],
+  ["Пицца Супер мясная",{"base":663}],
+  ["Пицца Цыпленок барбекю",{"base":696}],
+  ["Пицца охотничья",{"base":642}],
+  ["Пицца Маргарита",{"base":609}],
+  ["Пицца с лососем",{"base":738}],
+  ["Пицца Гавайская",{"base":685}],
+  ["Ролл чиз",{"base":407}],
+  ["Дракон",{"base":460}],
+  ["Ролл Грин лосось",{"base":428}],
+  ["Ролл Грин бекон",{"base":407}],
+  ["Гурман",{"base":407}],
+  ["Крем ролл с креветкой",{"base":439}],
+  ["Ролл бекон",{"base":428}],
+  ["Калифорния с лососем",{"base":428}],
+  ["Калифорния краб",{"base":375}],
+  ["Калифорния с креветкой",{"base":375}],
+  ["Иосси",{"base":706}],
+  ["Креветка Спайси",{"base":417}],
+  ["Огненный Лосось",{"base":530}],
+  ["Чикен Кранч",{"base":375}],
+  ["Эби Грин",{"base":524}],
+  ["Флорида",{"base":567}],
+  ["Вулкан",{"base":460}],
+  ["Фиш хот",{"base":460}],
+  ["Эби хот",{"base":417}],
+  ["Чикен хот",{"base":407}],
+  ["Унаги хот",{"base":482}],
+  ["Мидийный",{"base":375}],
+  ["Тортилья с лососем",{"base":428,"hot":482}],
+  ["Тортилья с курицей",{"base":353,"hot":407}],
+  ["Тортилья с беконом",{"base":353,"hot":407}],
+  ["Тортилья с креветкой",{"base":428,"hot":482}],
+  ["Сет на вечер",{"base":856,"baked":963}],
+  ["Сет классика",{"base":749,"baked":910}],
+  ["Сет Калифорния",{"base":1124,"baked":1284}],
+  ["Сет Половинки",{"base":910,"baked":1017}],
+  ["Сет Весна",{"base":1124,"baked":1284}],
+  ["Сет Дары моря",{"base":1284,"baked":1391}],
+  ["Сет Море любви",{"base":1124,"baked":1284}],
+  ["Сет Мексика",{"base":1338}],
+  ["Сет Горячий",{"base":1391,"baked":1605}],
+  ["Сет мужской",{"base":1124,"baked":1284}],
+  ["Фиш сет",{"base":1711,"baked":1925}],
+  ["Сет Ассорти",{"base":1659,"baked":1926}],
+  ["Большая компания",{"base":3830}],
+  ["Морской пир",{"base":4328}],
+  ["Темпура-пати",{"base":1926}],
+  ["Морская шестёрка",{"base":2760}],
+  ["Спайси Биг",{"base":3406}],
+  ["Ропи Микс",{"base":2284}],
+  ["Комбо № 1",{"base":1552}],
+  ["Комбо № 2",{"base":1755}],
+  ["Комбо № 3",{"base":1070}],
+  ["Комбо № 4",{"base":888}],
+  ["Комбо № 5 «Вкусная компания»",{"base":1445}],
+  ["Комбо № 6 «Шаурма-комбо»",{"base":482}],
+  ["Комбо № 7 «Лёгкое удовольствие»",{"base":663}],
+  ["Комбо № 8 «Пицца на троих»",{"base":1766}]
+])) {
+  const product = rpFind(name);
+  if (!product) throw new Error('Unknown product in retail price update: '+name);
+  if (prices.base !== undefined) product.price = prices.base;
+  if (prices.hot !== undefined) hotTortillaVariants.get(name).price = prices.hot;
+  if (prices.baked !== undefined) rpSetBakedPrice[name] = prices.baked;
+}
+
 const rpMenuStyle=document.createElement('style');
 rpMenuStyle.textContent='.rp-hot .pic,.rp-tempura .pic{position:relative}.rp-hot .pic::before,.rp-tempura .pic::before{position:absolute;z-index:5;left:11px;top:11px;background:#ff620a;color:white;font-size:12px;font-weight:900;padding:6px 10px;border-radius:5px}.rp-hot .pic::before{content:"HOT"}.rp-tempura .pic::before{content:"ТЕМПУРА";font-size:10px}.rp-fried-dual .priceRow{display:flex;flex-direction:column;align-items:stretch;gap:7px}.rp-fried-dual .pizza-size-prices{display:grid;gap:5px;width:100%}.rp-fried-dual .pizza-size-prices span{display:flex;justify-content:space-between;padding:6px 9px;background:#ff620a;color:#151515;border:2px solid #151515;border-radius:6px;font-weight:900}.rp-fried-dual .pizza-size-prices span b{color:#151515}.rp-fried-dual .priceRow .add{align-self:flex-end}#rp-bake-banner{background:#ff620a;color:#151515;border:3px solid #151515;border-radius:10px;font-weight:900;font-size:clamp(15px,2vw,20px);padding:13px 20px;margin:3px 0 18px;text-align:center}';
 document.head.append(rpMenuStyle);
