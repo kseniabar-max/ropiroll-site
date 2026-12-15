@@ -28,15 +28,16 @@
     .rr-sheet button[type=submit]{width:100%;margin:8px 0}.rr-sheet :disabled{opacity:.55}
     .rr-line-addons{display:block;color:#654f41;margin-top:3px;line-height:1.35}
     .rr-pizza-open .dishPhotoPizza{aspect-ratio:1.8/1;max-height:290px}
+    .approved-site .dishModal.rr-pizza-open .dishClose{position:sticky;z-index:5;display:block;margin:10px 10px -52px auto;top:10px;right:auto;background:#fff8f1;color:#291c14!important;box-shadow:0 2px 8px #2b140044}
     .rr-pizza-open .dishInfo{padding-bottom:10px}
     .rr-pizza-open .rr-size{margin:0 0 16px}
     .rr-toppings{margin-top:12px;padding:12px;border-radius:16px;background:#1a1918;color:#fff4ea}
-    .rr-toppings h3{margin:2px 0 3px!important;font-size:19px!important;color:#fff4ea}
+    .approved-site .dishInfo .rr-toppings h3{margin:2px 0 3px!important;font-size:19px!important;color:#fff4ea!important}
     .rr-toppings-hint{margin-bottom:13px;font-size:12px;color:#c5b8af}
     .rr-toppings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .rr-topping{padding:7px;display:flex;flex-direction:column;min-width:0;background:#24211f;border:1px solid #3d342d;border-radius:12px}
-    .rr-topping-art{height:clamp(54px,14vw,100px);position:relative;display:grid;place-items:center;overflow:hidden;background:#202020;border-radius:8px;font-size:clamp(29px,8vw,52px)}
-    .rr-topping-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+    .rr-topping-art{height:clamp(66px,17vw,108px);position:relative;display:grid;place-items:center;overflow:hidden;background:#202020;border-radius:8px;font-size:clamp(29px,8vw,52px)}
+    .rr-topping-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
     .rr-topping-art.has-photo{color:transparent}.rr-topping-art.has-photo img{opacity:1}
     .rr-topping-title{flex:1;margin:7px 0 3px;color:#fff6ee;font:700 13px/1.26 Arial;overflow-wrap:anywhere}
     .rr-topping-portion{color:#d5c7bc;font:12px/1.3 Arial}
