@@ -1,5 +1,6 @@
 import express from 'express';
 import nodemailer from 'nodemailer';
+import {resolveOrderedItem} from './pizza-addons.js';
 
 const recipient = process.env.ORDER_EMAIL;
 
@@ -42,11 +43,11 @@ export function registerOrders(app, catalog) {
     const lines = [];
     let total = 0;
     for (const row of items) {
-      const item = prices.get(row?.key);
+      const item = resolveOrderedItem(prices,row?.key);
       if (!item || seen.has(item.key) || !Number.isInteger(row.qty) || row.qty<1 || row.qty>99) return res.sendStatus(400);
       seen.add(item.key);
       const amount = row.qty * item.price;
-      lines.push(item.name+' — '+row.qty+' × '+item.price+' ₽ = '+amount+' ₽');
+      lines.push(item.name+' — '+row.qty+' × '+item.price+' ₽ = '+amount+' ₽'+(item.toppings?'\n    Добавки на каждую пиццу: '+item.toppings.join(', '):''));
       total += amount;
     }
     const signature = JSON.stringify([phone,lines]);

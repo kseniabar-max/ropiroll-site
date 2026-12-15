@@ -9,4 +9,4 @@ function orderOptions(p) {
  return [{label:'',price:p.price}];
 }
 const orderCatalog = menu.flatMap(p => orderOptions(p).filter(o => Number.isFinite(o.price) && o.price>0)
- .map(o => ({key:JSON.stringify([p.name,o.label]),name:p.classicGroup?o.label:[p.name,o.label || (p.cat==='Пицца'?p.weight.split(' · ')[0]:'')].filter(Boolean).join(' · '),price:o.price})));
+ .map(o => ({key:JSON.stringify([p.name,o.label]),name:p.classicGroup?o.label:[p.name,o.label || (p.cat==='Пицца'?p.weight.split(' · ')[0]:'')].filter(Boolean).join(' · '),price:o.price,pizza:p.cat==='Пицца'})));

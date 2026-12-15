@@ -4,7 +4,7 @@
   let rows = new Map();
   try {
     rows = new Map(JSON.parse(localStorage.getItem(storage) || '[]').filter(([key,n]) =>
-      byKey.has(key) && Number.isInteger(n) && n>0 && n<=99));
+      resolveOrderedItem(byKey,key) && Number.isInteger(n) && n>0 && n<=99));
   } catch {}
   const el = (tag, label) => Object.assign(document.createElement(tag),{textContent:label || ''});
   const button = (label, click) => {
@@ -26,6 +26,26 @@
     .rr-sheet button[type=button]{min-width:36px;min-height:36px;border:1px solid #dfd6ce;background:#fff8f3;color:#271e17;border-radius:8px;font-size:16px}
     .rr-sheet input{box-sizing:border-box;margin:6px 0;width:100%;padding:12px;border:1px solid #a99c92;border-radius:8px;font:inherit}
     .rr-sheet button[type=submit]{width:100%;margin:8px 0}.rr-sheet :disabled{opacity:.55}
+    .rr-line-addons{display:block;color:#654f41;margin-top:3px;line-height:1.35}
+    .rr-pizza-open .dishPhotoPizza{aspect-ratio:1.8/1;max-height:290px}
+    .rr-pizza-open .dishInfo{padding-bottom:10px}
+    .rr-pizza-open .rr-size{margin:0 0 16px}
+    .rr-toppings{margin-top:12px;padding:12px;border-radius:16px;background:#1a1918;color:#fff4ea}
+    .rr-toppings h3{margin:2px 0 3px!important;font-size:19px!important;color:#fff4ea}
+    .rr-toppings-hint{margin-bottom:13px;font-size:12px;color:#c5b8af}
+    .rr-toppings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .rr-topping{padding:7px;display:flex;flex-direction:column;min-width:0;background:#24211f;border:1px solid #3d342d;border-radius:12px}
+    .rr-topping-art{height:clamp(54px,14vw,100px);position:relative;display:grid;place-items:center;overflow:hidden;background:#202020;border-radius:8px;font-size:clamp(29px,8vw,52px)}
+    .rr-topping-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+    .rr-topping-art.has-photo{color:transparent}.rr-topping-art.has-photo img{opacity:1}
+    .rr-topping-title{flex:1;margin:7px 0 3px;color:#fff6ee;font:700 13px/1.26 Arial;overflow-wrap:anywhere}
+    .rr-topping-portion{color:#d5c7bc;font:12px/1.3 Arial}
+    .rr-topping-price{margin:5px 0;color:#ffaf7a;font-weight:800;font-size:14px}
+    .rr-topping button{border:1px solid #794329;border-radius:8px;background:#3a261c;color:#ffd2b6;min-height:44px;width:100%;padding:4px 2px;font:700 12px/1.2 Arial;cursor:pointer}
+    .rr-topping button[aria-pressed=true]{background:#923706;border-color:#ef985e;color:white}
+    .rr-pizza-total{position:sticky;bottom:0;padding:8px 18px max(10px,env(safe-area-inset-bottom));background:#221916;z-index:2;border-top:1px solid #67422d}
+    .rr-pizza-total .rr-buy{margin:0}
+    @media(max-width:480px){.rr-pizza-open .dishInfo{padding-inline:10px}.rr-toppings{padding:8px}.rr-topping{padding:5px}.rr-toppings-grid{gap:5px}.rr-topping-title{font-size:12px}.rr-topping button{font-size:11px}}
     .rr-sheet a{color:#a0370c}.rr-sheet [hidden]{display:none!important}
   `;
   document.head.append(style);
@@ -46,7 +66,7 @@
     available=data.available===true;draw();
   }).catch(()=>draw());
   function change(key,delta){
-    if(busy)return;
+    if(busy||!resolveOrderedItem(byKey,key))return;
     const count=Math.min(99,(rows.get(key)||0)+delta);
     if(count>0)rows.set(key,count);else rows.delete(key);
     try{localStorage.setItem(storage,JSON.stringify([...rows]))}catch{}
@@ -55,14 +75,16 @@
   function draw(){
     list.replaceChildren();let sum=0,count=0;
     for(const [key,n] of rows){
-      const item=byKey.get(key),line=el('div'), controls=el('div');
+      const item=resolveOrderedItem(byKey,key),line=el('div'), controls=el('div');
       line.className='rr-line';controls.className='rr-controls';
       const minus=button('−',()=>change(key,-1)),plus=button('+',()=>change(key,1));
       minus.setAttribute('aria-label','Уменьшить количество: '+item.name);
       plus.setAttribute('aria-label','Увеличить количество: '+item.name);
       minus.disabled=busy;plus.disabled=busy||n>=99;
       controls.append(minus,el('span',String(n)),plus);
-      line.append(el('span',item.name+' · '+money(item.price*n)),controls);list.append(line);
+      const details=el('div');details.append(el('span',item.name+' · '+money(item.price*n)));
+      if(item.toppings){const note=el('small','Добавки: '+item.toppings.join(', '));note.className='rr-line-addons';details.append(note);}
+      line.append(details,controls);list.append(line);
       sum+=n*item.price;count+=n;
     }
     launcher.textContent=count?'Корзина · '+count+' · '+money(sum):'Корзина';
@@ -72,6 +94,7 @@
   }
   const showDish=openDish;
   openDish=function(id){
+    dishModal.classList.remove('rr-pizza-open');
     showDish(id);
     const p=menu.find(item=>item.id===id);
     if(!p)return;
@@ -84,14 +107,66 @@
       for(const o of options)size.add(new Option(o.label+' · '+money(o.price),o.label));
       target.append(size);
     }
+    const pizza=p.cat==='Пицца';
+    const selected=new Set();
+    const pizzaKey=()=>orderItemKey(JSON.stringify([p.name,size?.value||'']),[...selected]);
+    let cards;
+    if(pizza){
+      dishModal.classList.add('rr-pizza-open');
+      dishModal.scrollTop=0;
+      const originalActions=target.querySelector('.dishActions');
+      if(originalActions)originalActions.remove();
+      const panel=el('section'); panel.className='rr-toppings';panel.setAttribute('aria-label','Добавки к пицце');
+      panel.append(el('h3','Добавки к пицце'));
+      const hint=el('div','По желанию · один бортик на пиццу');hint.className='rr-toppings-hint';panel.append(hint);
+      cards=el('div');cards.className='rr-toppings-grid';panel.append(cards);target.append(panel);
+      for(const a of pizzaAddons){
+        const card=el('div');card.className='rr-topping';
+        const visual=el('div',a.illustration);visual.className='rr-topping-art';visual.setAttribute('aria-hidden','true');
+        const image=el('img');image.alt='';image.loading='lazy';image.decoding='async';image.src='/api/pizza-addon-photo/'+a.id;
+        image.addEventListener('load',()=>visual.classList.add('has-photo'));
+        image.addEventListener('error',()=>image.remove());visual.append(image);
+        const title=el('div',a.name);title.className='rr-topping-title';
+        const portion=el('div',a.portion||'На пиццу');portion.className='rr-topping-portion';
+        const price=el('div',money(a.price));price.className='rr-topping-price';
+        const toggle=button('Добавить',()=>{
+          if(selected.has(a.id))selected.delete(a.id);
+          else {
+            if(a.crust)for(const other of pizzaAddons.filter(x=>x.crust))selected.delete(other.id);
+            selected.add(a.id);
+          }
+          refreshPizza();
+        });
+        toggle.setAttribute('aria-label',a.name);toggle.dataset.addon=a.id;
+        toggle.setAttribute('aria-pressed','false');
+        card.append(visual,title,portion,price,toggle);cards.append(card);
+      }
+    }
     const buy=button('В корзину',()=>{
       let variant='';
       if(p.classicGroup)variant=dishContent.querySelector('.classic-choice').dataset.variant;
       else if(size)variant=size.value;
       else if(canChoosePreparation(p))variant=selectedPreparationLabel(p,dishContent.querySelector('input[name="roll-preparation"]:checked').value!=='cold');
-      change(JSON.stringify([p.name,variant]),1);closeDish();
+      change(pizza?pizzaKey():JSON.stringify([p.name,variant]),1);closeDish();
     });
-    buy.className='rr-buy';target.append(buy);
+    buy.className='rr-buy';
+    function refreshPizza(){
+      const item=resolveOrderedItem(byKey,pizzaKey());
+      buy.textContent='В корзину · '+money(item?.price);
+      for(const toggle of cards.querySelectorAll('button')){
+        const on=selected.has(toggle.dataset.addon);
+        toggle.setAttribute('aria-pressed',String(on));
+        toggle.textContent=on?'✓ Добавлено':'Добавить';
+      }
+    }
+    if(pizza){
+      const footer=el('div');footer.className='rr-pizza-total';footer.append(buy);dishContent.append(footer);
+      size?.addEventListener('change',refreshPizza);
+      refreshPizza();
+    }else{
+      dishModal.classList.remove('rr-pizza-open');
+      target.append(buy);
+    }
   };
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(busy||!rows.size||!available)return;
