@@ -13,8 +13,8 @@ export const pizzaAddons = [
   ['pepperoni','Пепперони','40 г',54,'🍕'],
   ['pineapple','Ананасы','35 г',79,'🍍'],
   ['shrimp','Креветки','80 г',249,'🍤'],
-  ['cheese-crust','Сырный бортик','',150,'🧀',true],
-  ['sausage-crust','Колбасный бортик','',150,'🌭',true],
+  ['cheese-crust','Сырный бортик','',209,'🧀',true],
+  ['sausage-crust','Колбасный бортик','',209,'🌭',true],
   ['cheddar','Сыр Чеддер','2 ломтика',65,'🧀'],
   ['onion','Лук репчатый','15 г',10,'🧅']
 ].map(([id,name,portion,price,illustration,crust])=>({id,name,portion,price,illustration,crust:Boolean(crust)}));
