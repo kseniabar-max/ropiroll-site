@@ -33,7 +33,7 @@ export function resolveOrderedItem(catalog, key) {
   const [name,variant,ids]=parts;
   const baseKey=JSON.stringify([name,variant]);
   const base=catalog.get(baseKey);
-  if(!base?.pizza || !Array.isArray(ids) || !ids.length || ids.length>pizzaAddons.length) return null;
+  if(!(base?.pizza || base?.shawarma) || !Array.isArray(ids) || !ids.length || ids.length>pizzaAddons.length) return null;
   if(ids.some(id=>typeof id!=='string') || new Set(ids).size!==ids.length || key!==orderItemKey(baseKey,ids))return null;
   const chosen=ids.map(id=>pizzaAddonsById.get(id));
   if(chosen.some(x=>!x) || chosen.filter(x=>x.crust).length>1)return null;
