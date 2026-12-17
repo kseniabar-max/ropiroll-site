@@ -47,7 +47,7 @@ export function registerOrders(app, catalog) {
       if (!item || seen.has(item.key) || !Number.isInteger(row.qty) || row.qty<1 || row.qty>99) return res.sendStatus(400);
       seen.add(item.key);
       const amount = row.qty * item.price;
-      lines.push(item.name+' — '+row.qty+' × '+item.price+' ₽ = '+amount+' ₽'+(item.toppings?'\n    Добавки на каждую пиццу: '+item.toppings.join(', '):''));
+      lines.push(item.name+' — '+row.qty+' × '+item.price+' ₽ = '+amount+' ₽'+(item.toppings?'\n    Дополнительно: '+item.toppings.join(', '):''));
       total += amount;
     }
     const signature = JSON.stringify([phone,lines]);
