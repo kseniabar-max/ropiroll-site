@@ -109,17 +109,19 @@
       target.append(size);
     }
     const pizza=p.cat==='Пицца';
+    const shawarma=p.cat==='Шаурма';
+    const hasExtras=pizza||shawarma;
     const selected=new Set();
     const pizzaKey=()=>orderItemKey(JSON.stringify([p.name,size?.value||'']),[...selected]);
     let cards;
-    if(pizza){
+    if(hasExtras){
       dishModal.classList.add('rr-pizza-open');
       dishModal.scrollTop=0;
       const originalActions=target.querySelector('.dishActions');
       if(originalActions)originalActions.remove();
       const panel=el('section'); panel.className='rr-toppings';panel.setAttribute('aria-label','Добавки к пицце');
-      panel.append(el('h3','Добавки к пицце'));
-      const hint=el('div','По желанию · один бортик на пиццу');hint.className='rr-toppings-hint';panel.append(hint);
+      panel.append(el('h3',pizza?'Добавки к пицце':'Добавки к шаурме'));
+      const hint=el('div',pizza?'По желанию · один бортик на пиццу':'По желанию · выберите дополнительные ингредиенты');hint.className='rr-toppings-hint';panel.append(hint);
       cards=el('div');cards.className='rr-toppings-grid';panel.append(cards);target.append(panel);
       for(const a of pizzaAddons){
         const card=el('div');card.className='rr-topping';
@@ -148,7 +150,7 @@
       if(p.classicGroup)variant=dishContent.querySelector('.classic-choice').dataset.variant;
       else if(size)variant=size.value;
       else if(canChoosePreparation(p))variant=selectedPreparationLabel(p,dishContent.querySelector('input[name="roll-preparation"]:checked').value!=='cold');
-      change(pizza?pizzaKey():JSON.stringify([p.name,variant]),1);closeDish();
+      change(hasExtras?pizzaKey():JSON.stringify([p.name,variant]),1);closeDish();
     });
     buy.className='rr-buy';
     function refreshPizza(){
@@ -160,7 +162,7 @@
         toggle.textContent=on?'✓ Добавлено':'Добавить';
       }
     }
-    if(pizza){
+    if(hasExtras){
       const footer=el('div');footer.className='rr-pizza-total';footer.append(buy);dishContent.append(footer);
       size?.addEventListener('change',refreshPizza);
       refreshPizza();
