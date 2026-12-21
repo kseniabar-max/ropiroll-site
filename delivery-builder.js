@@ -112,6 +112,13 @@ for (const slug of legalSlugs) {
   };
 }
 
+const sauceZip = new AdmZip('ropiroll_sauces.zip');
+const sauceKeys = ['burger','caesar','mushroom','sriracha','bbq','cheese','teriyaki','unagi'];
+for(const key of sauceKeys){
+  const entry=sauceZip.getEntries().find(e=>e.entryName.split('/').pop()==='sauce-'+key+'.webp');
+  if(!entry)throw new Error('Missing sauce photo: '+key);
+  assets['sauce-'+key]={type:'image/webp',b64:entry.getData().toString('base64')};
+}
 assets.js.b64 = fs.readFileSync('app-redesign.js').toString('base64');
 assets.home = {type:'application/javascript; charset=utf-8', b64:fs.readFileSync('home.js').toString('base64')};
 assets['category-images'] = {type:'image/webp', b64:fs.readFileSync('category-images-v61.webp').toString('base64')};
@@ -153,6 +160,7 @@ output = output.replace(anchor,
   'app.get("/api/fried-wings-new.jpeg", (_req,res) => send(res,assets["fried-wings-new"],"no-cache"));\n' +
   'app.get("/api/catalog-photo/:key", (req,res) => { const asset=assets["catalog-"+String(req.params.key)]; if(!asset)return res.status(404).end();return send(res,asset,"no-cache"); });\n' +
   'app.get("/api/addon-photo/:key", (req,res) => { const key=String(req.params.key||""); if(!["wasabi","ginger","soy","chopsticks","cheese","bbq"].includes(key))return res.status(404).end(); return send(res,assets["addon-"+key],"no-cache"); });\n' +
+  'app.get("/api/sauce-photo/:key", (req,res) => {const a=assets["sauce-"+String(req.params.key)];if(!a)return res.status(404).end();return send(res,a,"no-cache");});\n' +
   'app.get("/api/category-images", (_req,res) => send(res,assets["category-images"]));\n' +
   'app.get("/home.js", (_req,res) => send(res,assets.home,"no-cache"));\n' +
   'app.get("/delivery-map.jpg", (_req,res) => send(res,assets["delivery-map"]));\n' +
