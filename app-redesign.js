@@ -325,6 +325,12 @@ for (const [name, prices] of new Map([
 for(const p of menu){
   if(p.cat==='Сеты' && ['Большая компания','Морской пир','Морская шестёрка','Спайси Биг','Ропи Микс'].includes(p.name))setPreparationVariants.set(p.name,{ingredients:p.ingredients});
 }
+// Sauce portions in the main additions catalogue.
+for(const name of ['Соус бургер','Соус цезарь','Соус сметанно-грибной','Соус шрирача','Соус барбекю','Соус сырный','Соус терияки','Соус унаги']){
+  let p=menu.find(x=>x.cat==='Дополнение'&&x.name.toLowerCase()===name.toLowerCase());
+  if(!p){p={id:Math.max(...menu.map(x=>x.id))+1,name,cat:'Дополнение',pic:'🥫',ingredients:''};menu.push(p);}
+  p.price=50;p.weight='50 мл';
+}
 const rpMenuStyle=document.createElement('style');
 rpMenuStyle.textContent='.rp-hot .pic,.rp-tempura .pic{position:relative}.rp-hot .pic::before,.rp-tempura .pic::before{position:absolute;z-index:5;left:11px;top:11px;background:#ff620a;color:white;font-size:12px;font-weight:900;padding:6px 10px;border-radius:5px}.rp-hot .pic::before{content:"HOT"}.rp-tempura .pic::before{content:"ТЕМПУРА";font-size:10px}.rp-fried-dual .priceRow{display:flex;flex-direction:column;align-items:stretch;gap:7px}.rp-fried-dual .pizza-size-prices{display:grid;gap:5px;width:100%}.rp-fried-dual .pizza-size-prices span{display:flex;justify-content:space-between;padding:6px 9px;background:#ff620a;color:#151515;border:2px solid #151515;border-radius:6px;font-weight:900}.rp-fried-dual .pizza-size-prices span b{color:#151515}.rp-fried-dual .priceRow .add{align-self:flex-end}#rp-bake-banner{background:#ff620a;color:#151515;border:3px solid #151515;border-radius:10px;font-weight:900;font-size:clamp(15px,2vw,20px);padding:13px 20px;margin:3px 0 18px;text-align:center}';
 document.head.append(rpMenuStyle);
