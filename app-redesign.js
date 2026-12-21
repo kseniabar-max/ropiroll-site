@@ -155,7 +155,11 @@ const setBakeSurcharge=350;
 function canBakeSet(p){return p.cat==='Сеты'&&setPreparationVariants.has(p.name)&&Number.isFinite(p.price)}
 function canChoosePreparation(p){return canHeatTortilla(p)||canBakeRoll(p)||canBakeSet(p)}
 function preparationSurcharge(p){
-  if(canBakeSet(p))return (rpSetBakedPrice[p.name]??p.price+150)-p.price;
+  if(canBakeSet(p)){
+    const count=Number(String(p.weight||'').match(/(\d+)\s*шт\./)?.[1]);
+    if(!Number.isInteger(count)||count<=0||count%8!==0)throw new Error('Invalid set piece count: '+p.name);
+    return count/8*rollBakeSurcharge;
+  }
   return rollBakeSurcharge;
 }
 function ordinaryPreparationLabel(p){return canHeatTortilla(p)?'холодная':canBakeSet(p)?'обычный':'холодный'}
@@ -317,6 +321,10 @@ for (const [name, prices] of new Map([
   if (prices.baked !== undefined) rpSetBakedPrice[name] = prices.baked;
 }
 
+// Offer preparation for mixed sets with cold rolls; fully hot sets remain unchanged.
+for(const p of menu){
+  if(p.cat==='Сеты' && ['Большая компания','Морской пир','Морская шестёрка','Спайси Биг','Ропи Микс'].includes(p.name))setPreparationVariants.set(p.name,{ingredients:p.ingredients});
+}
 const rpMenuStyle=document.createElement('style');
 rpMenuStyle.textContent='.rp-hot .pic,.rp-tempura .pic{position:relative}.rp-hot .pic::before,.rp-tempura .pic::before{position:absolute;z-index:5;left:11px;top:11px;background:#ff620a;color:white;font-size:12px;font-weight:900;padding:6px 10px;border-radius:5px}.rp-hot .pic::before{content:"HOT"}.rp-tempura .pic::before{content:"ТЕМПУРА";font-size:10px}.rp-fried-dual .priceRow{display:flex;flex-direction:column;align-items:stretch;gap:7px}.rp-fried-dual .pizza-size-prices{display:grid;gap:5px;width:100%}.rp-fried-dual .pizza-size-prices span{display:flex;justify-content:space-between;padding:6px 9px;background:#ff620a;color:#151515;border:2px solid #151515;border-radius:6px;font-weight:900}.rp-fried-dual .pizza-size-prices span b{color:#151515}.rp-fried-dual .priceRow .add{align-self:flex-end}#rp-bake-banner{background:#ff620a;color:#151515;border:3px solid #151515;border-radius:10px;font-weight:900;font-size:clamp(15px,2vw,20px);padding:13px 20px;margin:3px 0 18px;text-align:center}';
 document.head.append(rpMenuStyle);
