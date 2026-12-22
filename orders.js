@@ -35,8 +35,8 @@ export function registerOrders(app, catalog) {
   app.post('/api/order', express.json({limit:'24kb'}), async (req,res) => {
     res.set('Cache-Control','no-store');
     if (!mail) return res.sendStatus(503);
-    const {requestId,phone,items} = req.body || {};
-    if (typeof phone !== 'string' || !/^\+7\d{10}$/.test(phone) ||
+    const {requestId,phone,items,consent,consentVersion} = req.body || {};
+    if (consent !== true || consentVersion !== '2026-12-23' || typeof phone !== 'string' || !/^\+7\d{10}$/.test(phone) ||
         typeof requestId !== 'string' || !/^[a-f\d-]{36}$/i.test(requestId) ||
         !Array.isArray(items) || !items.length || items.length > prices.size) return res.sendStatus(400);
     const seen = new Set();
@@ -60,7 +60,7 @@ export function registerOrders(app, catalog) {
       if (!rate || rate.until <= now) attempts.set(source, rate={count:0,until:now+60000});
       if (++rate.count > 20) return res.sendStatus(429);
       const number = requestId.slice(0,8).toUpperCase();
-      const text = ['Новая заявка № '+number,'Телефон покупателя: '+phone,'',...lines,'','Сумма блюд: '+total+' ₽','Перезвоните покупателю для подтверждения.'].join('\n');
+      const text = ['Новая заявка № '+number,'Телефон покупателя: '+phone,'Согласие на обработку ПД: '+consentVersion+'; получено '+new Date(now).toISOString(),' ',...lines,'','Сумма блюд: '+total+' ₽','Перезвоните покупателю для подтверждения.'].join('\n');
       const delivery = mail.sendMail({from:user,to:recipient,subject:'РопиРолл · заказ № '+number,text});
       entry={signature,delivery,until:now+86400000};
       pending.set(requestId,entry);

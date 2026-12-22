@@ -59,7 +59,7 @@
   const submit=el('button','Отправить заказ');submit.type='submit';
   const call=el('a','Позвонить в РопиРолл');call.href='tel:+79632375357';
   const note=el('p','Оператор перезвонит, чтобы подтвердить заказ и уточнить детали.');
-  form.append(label,note,submit);dialog.append(header,list,total,form,status,call);
+  const consentLabel=el('label');consentLabel.style.cssText='display:flex;align-items:flex-start;gap:8px;margin:12px 0;font-size:13px';const consent=el('input');consent.type='checkbox';consent.required=true;consent.style.cssText='width:auto;margin:3px 0;flex:none';const consentText=el('span','Я даю ');const consentLink=el('a','согласие на обработку персональных данных');consentLink.href='/legal/consent';consentLink.target='_blank';consentLink.rel='noopener';consentText.append(consentLink,document.createTextNode(' для оформления заказа.'));consentLabel.append(consent,consentText);const privacyLink=el('a','Политика обработки персональных данных');privacyLink.href='/legal/privacy';privacyLink.target='_blank';privacyLink.rel='noopener';form.append(label,note,consentLabel,privacyLink,submit);dialog.append(header,list,total,form,status,call);
   const launcher=button('Корзина',()=>{draw();dialog.showModal()});launcher.className='rr-basket';
   document.body.append(dialog,launcher);
   let busy=false,available=false,requestId='',lastPayload='';
@@ -172,12 +172,12 @@
     }
   };
   form.addEventListener('submit',async e=>{
-    e.preventDefault();if(busy||!rows.size||!available)return;
+    e.preventDefault();if(busy||!rows.size||!available||!consent.checked)return;
     let digits=phone.value.replace(/\D/g,'');
     if(digits.length===10)digits='7'+digits;
     if(/^8\d{10}$/.test(digits))digits='7'+digits.slice(1);
     if(!/^7\d{10}$/.test(digits)){status.textContent='Проверьте номер телефона, например +7 900 123-45-67.';phone.focus();return}
-    const payload={phone:'+'+digits,items:[...rows].map(([key,qty])=>({key,qty}))};
+    const payload={consent:true,consentVersion:'2026-12-23',phone:'+'+digits,items:[...rows].map(([key,qty])=>({key,qty}))};
     const signature=JSON.stringify(payload);
     if(signature!==lastPayload){requestId=crypto.randomUUID();lastPayload=signature}
     busy=true;draw();status.textContent='Отправляем заказ…';
@@ -185,7 +185,7 @@
       const res=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,requestId})});
       if(!res.ok)throw Error();
       const result=await res.json();if(result.sent!==true)throw Error();
-      rows.clear();try{localStorage.removeItem(storage)}catch{}phone.value='';lastPayload='';
+      rows.clear();try{localStorage.removeItem(storage)}catch{}phone.value='';consent.checked=false;lastPayload='';
       status.textContent='Заявка № '+result.number+' отправлена! Оператор скоро перезвонит, чтобы подтвердить заказ.';
     }catch{status.textContent='Отправку подтвердить не удалось. Попробуйте ещё раз или позвоните нам.'}
     finally{busy=false;draw()}
