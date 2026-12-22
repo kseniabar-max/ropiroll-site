@@ -130,6 +130,7 @@ assets['menu-v42-sprite'] = {type:'image/webp', b64:fs.readFileSync('menu-v42-sp
 for (const key of ['wasabi','ginger','soy','chopsticks','cheese','bbq']) {
   assets['addon-'+key] = {type:'image/webp', b64:fs.readFileSync('assets/addons/'+key+'.webp').toString('base64')};
 }
+assets['fried-calamari-6'] = {type:'image/png', b64:fs.readFileSync('fried-assets/90ACF006-190C-410F-8C05-3CDABB065422.png').toString('base64')};
 for (const key of ['shrimp','strips','calamari','onion','sprite']) {
   assets['fried-'+key] = {type:'image/webp', b64:fs.readFileSync('fried-assets/'+key+'.webp').toString('base64')};
 }
@@ -168,7 +169,7 @@ output = output.replace(anchor,
   'app.get("/api/rr-food.webp", (_req,res) => send(res,assets["rr-food"],"no-cache"));\n' +
   'app.get("/api/rr-mascot.webp", (_req,res) => send(res,assets["rr-mascot"],"no-cache"));\n' +
   'app.get("/api/menu-v42-sprite.webp", (_req,res) => send(res,assets["menu-v42-sprite"],"no-cache"));\n' +
-  'app.get("/api/fried-photo/:key", (req,res) => { const key = String(req.params.key||""); if(!["shrimp","strips","calamari","onion","sprite"].includes(key)) return res.status(404).end(); return send(res,assets["fried-"+key],"no-cache"); });\n' + anchor);
+  'app.get("/api/fried-photo/:key", (req,res) => { const key = String(req.params.key||""); if(!["shrimp","strips","calamari","onion","sprite","calamari-6"].includes(key)) return res.status(404).end(); return send(res,assets["fried-"+key],"no-cache"); });\n' + anchor);
 
 // Catalogue mode must reject requests from older cached order pages as well.
 const ordersStart = output.indexOf('let pool;');
