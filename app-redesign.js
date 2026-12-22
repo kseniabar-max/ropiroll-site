@@ -29,7 +29,6 @@ for(const [name,bakedName] of [['Сет на вечер','Сет На вечер
 const newFriedDishes=[
 {id:94,name:"Креветки 420 г",cat:"Фритюр",pic:"🍤",price:999,weight:"420 г",ingredients:""},
 {id:95,name:"Кольца кальмара 420 г",cat:"Фритюр",pic:"🍤",price:900,weight:"420 г",ingredients:""},
-{id:9101,name:"Кольца кальмара 6 шт.",cat:"Фритюр",pic:"🍤",price:350,weight:"6 шт.",ingredients:"Кольца кальмара в хрустящей панировке"},
 {id:96,name:"Луковые кольца",cat:"Фритюр",pic:"🧅",price:250,weight:"",ingredients:""},
 {id:97,name:"Стрипсы 420 г",cat:"Фритюр",pic:"🍗",price:750,weight:"420 г",ingredients:""},
 {id:98,name:"Наггетсы 420 г",cat:"Фритюр",pic:"🍗",price:700,weight:"420 г",ingredients:""}
@@ -334,6 +333,9 @@ for(const name of ['Соус бургер','Соус цезарь','Соус с�
   if(!p){p={id:Math.max(...menu.map(x=>x.id))+1,name,cat:'Дополнение',pic:'🥫',ingredients:''};menu.push(p);}
   p.price=50;p.weight='50 мл';
 }
+// Allocate the new fried item only after all existing catalogue IDs are assigned.
+const calamariSix={id:Math.max(...menu.map(p=>p.id))+1,name:"Кольца кальмара 6 шт.",cat:"Фритюр",pic:"🍤",price:350,weight:"6 шт.",ingredients:"Кольца кальмара в хрустящей панировке"};
+menu.splice(menu.findIndex(p=>p.name==="Кольца кальмара 420 г")+1,0,calamariSix);
 const rpMenuStyle=document.createElement('style');
 rpMenuStyle.textContent='.rp-hot .pic,.rp-tempura .pic{position:relative}.rp-hot .pic::before,.rp-tempura .pic::before{position:absolute;z-index:5;left:11px;top:11px;background:#ff620a;color:white;font-size:12px;font-weight:900;padding:6px 10px;border-radius:5px}.rp-hot .pic::before{content:"HOT"}.rp-tempura .pic::before{content:"ТЕМПУРА";font-size:10px}.rp-fried-dual .priceRow{display:flex;flex-direction:column;align-items:stretch;gap:7px}.rp-fried-dual .pizza-size-prices{display:grid;gap:5px;width:100%}.rp-fried-dual .pizza-size-prices span{display:flex;justify-content:space-between;padding:6px 9px;background:#ff620a;color:#151515;border:2px solid #151515;border-radius:6px;font-weight:900}.rp-fried-dual .pizza-size-prices span b{color:#151515}.rp-fried-dual .priceRow .add{align-self:flex-end}#rp-bake-banner{background:#ff620a;color:#151515;border:3px solid #151515;border-radius:10px;font-weight:900;font-size:clamp(15px,2vw,20px);padding:13px 20px;margin:3px 0 18px;text-align:center}';
 document.head.append(rpMenuStyle);
