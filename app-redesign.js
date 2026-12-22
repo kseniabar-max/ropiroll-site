@@ -29,6 +29,7 @@ for(const [name,bakedName] of [['Сет на вечер','Сет На вечер
 const newFriedDishes=[
 {id:94,name:"Креветки 420 г",cat:"Фритюр",pic:"🍤",price:999,weight:"420 г",ingredients:""},
 {id:95,name:"Кольца кальмара 420 г",cat:"Фритюр",pic:"🍤",price:900,weight:"420 г",ingredients:""},
+{id:9101,name:"Кольца кальмара 6 шт.",cat:"Фритюр",pic:"🍤",price:350,weight:"6 шт.",ingredients:"Кольца кальмара в хрустящей панировке"},
 {id:96,name:"Луковые кольца",cat:"Фритюр",pic:"🧅",price:250,weight:"",ingredients:""},
 {id:97,name:"Стрипсы 420 г",cat:"Фритюр",pic:"🍗",price:750,weight:"420 г",ingredients:""},
 {id:98,name:"Наггетсы 420 г",cat:"Фритюр",pic:"🍗",price:700,weight:"420 г",ingredients:""}
@@ -56,6 +57,7 @@ const photoKeys={'Пицца с лососем':'pizza-salmon','Пепперон
   "Стрипсы":{type:"single",key:"strips"},
   "Стрипсы 420 г":{type:"single",key:"strips"},
   "Кольца кальмара 420 г":{type:"single",key:"calamari"},
+  "Кольца кальмара 6 шт.":{type:"single",key:"calamari-6"},
   "Луковые кольца":{type:"single",key:"onion"},
   "Картофель фри":{type:"sprite",index:0},
   "Сырные палочки":{type:"sprite",index:1},
