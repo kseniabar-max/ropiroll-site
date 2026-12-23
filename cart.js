@@ -1,10 +1,27 @@
 ;(() => {
   const byKey = new Map(orderCatalog.map(item => [item.key,item]));
   const storage = 'ropiroll-basket-v1';
-  let rows = new Map();
+  let rows = new Map(), removedCrustFromBasket=false;
   try {
-    rows = new Map(JSON.parse(localStorage.getItem(storage) || '[]').filter(([key,n]) =>
-      resolveOrderedItem(byKey,key) && Number.isInteger(n) && n>0 && n<=99));
+    for(const [savedKey,n] of JSON.parse(localStorage.getItem(storage) || '[]')){
+      if(!Number.isInteger(n)||n<1||n>99)continue;
+      let key=savedKey;
+      if(!resolveOrderedItem(byKey,key)){
+        // Keep a saved shawarma and its other toppings if it had a now-unavailable crust.
+        let parts;
+        try{parts=JSON.parse(key)}catch{continue}
+        if(!Array.isArray(parts)||parts.length!==3||!Array.isArray(parts[2]))continue;
+        const [name,variant,ids]=parts,baseKey=JSON.stringify([name,variant]);
+        if(!byKey.get(baseKey)?.shawarma||ids.some(id=>!pizzaAddons.some(a=>a.id===id))||new Set(ids).size!==ids.length||key!==orderItemKey(baseKey,ids))continue;
+        const allowed=ids.filter(id=>!pizzaAddons.some(a=>a.id===id&&a.crust));
+        if(ids.length-allowed.length!==1)continue;
+        key=orderItemKey(baseKey,allowed);
+        if(!resolveOrderedItem(byKey,key))continue;
+        removedCrustFromBasket=true;
+      }
+      rows.set(key,Math.min(99,(rows.get(key)||0)+n));
+    }
+    if(removedCrustFromBasket)localStorage.setItem(storage,JSON.stringify([...rows]));
   } catch {}
   const el = (tag, label) => Object.assign(document.createElement(tag),{textContent:label || ''});
   const button = (label, click) => {
@@ -55,7 +72,7 @@
   const header=el('header');header.append(heading,button('Закрыть',()=>dialog.close()));
   const list=el('div'), total=el('p'), form=el('form'), label=el('label','Номер телефона');
   const phone=el('input');Object.assign(phone,{type:'tel',required:true,autocomplete:'tel',placeholder:'+7 (___) ___-__-__'}); label.append(phone);
-  const status=el('p');status.setAttribute('role','status');
+  const status=el('p',removedCrustFromBasket?'Бортик убран из шаурмы: теперь он доступен только для пиццы. Остальные добавки сохранены.':'');status.setAttribute('role','status');
   const submit=el('button','Отправить заказ');submit.type='submit';
   const call=el('a','Позвонить в РопиРолл');call.href='tel:+79632375357';
   const note=el('p','Оператор перезвонит, чтобы подтвердить заказ и уточнить детали.');
@@ -119,11 +136,11 @@
       dishModal.scrollTop=0;
       const originalActions=target.querySelector('.dishActions');
       if(originalActions)originalActions.remove();
-      const panel=el('section'); panel.className='rr-toppings';panel.setAttribute('aria-label','Добавки к пицце');
+      const panel=el('section'); panel.className='rr-toppings';panel.setAttribute('aria-label',pizza?'Добавки к пицце':'Добавки к шаурме');
       panel.append(el('h3',pizza?'Добавки к пицце':'Добавки к шаурме'));
       const hint=el('div',pizza?'По желанию · один бортик на пиццу':'По желанию · выберите дополнительные ингредиенты');hint.className='rr-toppings-hint';panel.append(hint);
       cards=el('div');cards.className='rr-toppings-grid';panel.append(cards);target.append(panel);
-      for(const a of pizzaAddons){
+      for(const a of pizzaAddons.filter(a=>pizza||!a.crust)){
         const card=el('div');card.className='rr-topping';
         const visual=el('div',a.illustration);visual.className='rr-topping-art';visual.setAttribute('aria-hidden','true');
         const image=el('img');image.alt='';image.loading='lazy';image.decoding='async';image.src='/api/pizza-addon-photo/'+a.id;

@@ -36,7 +36,7 @@ export function resolveOrderedItem(catalog, key) {
   if(!(base?.pizza || base?.shawarma) || !Array.isArray(ids) || !ids.length || ids.length>pizzaAddons.length) return null;
   if(ids.some(id=>typeof id!=='string') || new Set(ids).size!==ids.length || key!==orderItemKey(baseKey,ids))return null;
   const chosen=ids.map(id=>pizzaAddonsById.get(id));
-  if(chosen.some(x=>!x) || chosen.filter(x=>x.crust).length>1)return null;
+  if(chosen.some(x=>!x) || chosen.filter(x=>x.crust).length>1 || (!base.pizza && chosen.some(x=>x.crust)))return null;
   const toppings=chosen.map(x=>[x.name,x.portion].filter(Boolean).join(' '));
   return {key,name:base.name,price:base.price+chosen.reduce((sum,x)=>sum+x.price,0),toppings};
 }
