@@ -166,8 +166,12 @@ html{scroll-behavior:smooth}
 .rr-delivery-controls select:focus-visible,.rr-delivery-controls summary:focus-visible{outline:2px solid #9a3410;outline-offset:3px}
 #rr-delivery-result{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding:9px 12px;background:#fffaf6;border-radius:10px;color:#512f20;font-size:14px}
 #rr-delivery-result strong{color:#a63611;font-size:18px}
-#rr-delivery-result[hidden],#rr-delivery-call[hidden]{display:none}
-#rr-delivery-call,.rr-delivery-controls summary{color:#953211;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+#rr-delivery-result[hidden],#rr-delivery-note[hidden]{display:none}
+.rr-delivery-rate{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 0;font-size:15px;line-height:1.35}
+.rr-delivery-rate strong{white-space:nowrap}
+.rr-delivery-rate+.rr-delivery-rate{border-top:1px solid #efd6c0}
+.rr-delivery-free-rate strong{color:#397347!important}
+.rr-delivery-controls summary{color:#953211;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .rr-delivery-controls details{margin-top:8px;font-size:14px}
 .rr-delivery-controls summary{cursor:pointer;padding:4px 0}
 .rr-delivery-controls ul{margin:8px 0 0;padding-left:22px;line-height:1.45}
@@ -229,29 +233,37 @@ html{scroll-behavior:smooth}
   <div class="rr-delivery-head"><span class="rp-kicker">ДОСТАВКА РОПИРОЛЛ</span><h2 id="rr-delivery-title">Куда везём?</h2></div>
   <div class="rr-delivery-controls">
    <label for="rr-delivery-town">Населённый пункт</label>
-   <select id="rr-delivery-town"><option value="">Выберите населённый пункт</option><option data-fee="100" data-free="2000">Осоргино</option>
-<option data-fee="150" data-free="3000">Дубрава</option>
-<option data-fee="150" data-free="3000">Таптыково</option>
-<option data-fee="150" data-free="3000">Енгалышево</option>
-<option data-fee="150" data-free="3000">Кляшево</option>
-<option data-fee="250" data-free="4000">Нижегородка</option>
-<option data-fee="300" data-free="4000">Зубово</option>
-<option data-fee="" data-free="">Фомичево</option>
-<option data-fee="" data-free="">Булгаково</option></select>
-   <div style="margin:14px 0 0;color:#201a16">
-<div style="display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #efc8a9;border-radius:20px;background:#fff0df;font-size:clamp(17px,4.2vw,24px);font-weight:800;line-height:1.3">
-<svg aria-hidden="true" viewBox="0 0 64 48" style="width:60px;flex:0 0 60px;fill:none;stroke:#d65a12;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M8 5h34v31H8m34-24h10l9 13v11H42M2 14h18M2 22h12M2 36h9m11 0h25"/><circle cx="17" cy="37" r="6"/><circle cx="51" cy="37" r="6"/></svg>
-<span>Минимальная сумма заказа на доставку — <span style="color:#c54b0b;white-space:nowrap">1 000 ₽</span></span></div>
-<div style="display:flex;align-items:center;gap:10px;padding:12px 8px;border-bottom:1px solid #efc8a9;font-size:clamp(14px,3.3vw,17px);font-weight:700;line-height:1.35"><span aria-hidden="true" style="display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#d65a12;color:white;font-size:22px">!</span><span>Если сумма заказа менее 1 000 ₽ — к стоимости доставки добавляется 150 ₽.</span></div></div>
-   <div id="rr-delivery-result" role="status" aria-atomic="true" hidden>
-    <strong id="rr-delivery-fee"></strong><span id="rr-delivery-free"></span>
-    <a id="rr-delivery-call" href="tel:+79632375357" hidden>Уточнить по телефону</a>
+   <select id="rr-delivery-town"><option value="">Выберите населённый пункт</option>
+<option data-threshold="1000" data-fee="150" data-low-fee="250" data-free="2500">Осоргино</option>
+<option data-threshold="1000" data-fee="300" data-low-fee="450" data-free="3500">Дубрава</option>
+<option data-threshold="1000" data-fee="300" data-low-fee="450" data-free="3500">Таптыково</option>
+<option data-threshold="1000" data-fee="200" data-low-fee="350" data-free="3500">Енгалышево</option>
+<option data-threshold="1000" data-fee="350" data-low-fee="500" data-free="4500">Кляшево</option>
+<option data-threshold="1000" data-fee="350" data-low-fee="500" data-free="4500">Нижегородка</option>
+<option data-threshold="1000" data-fee="400" data-low-fee="550" data-free="5000">Зубово</option>
+<option data-threshold="1000" data-fee="400" data-low-fee="550" data-free="5000">Фомичево</option>
+<option data-threshold="3000" data-fee="500" data-low-fee="650" data-free="6500">Булгаково</option></select>
+   <div id="rr-delivery-info" style="margin:14px 0 0;color:#201a16">
+    <div style="display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #efc8a9;border-radius:20px;background:#fff0df;font-size:clamp(17px,4.2vw,24px);font-weight:800;line-height:1.3">
+     <svg aria-hidden="true" viewBox="0 0 64 48" style="width:60px;flex:0 0 60px;fill:none;stroke:#d65a12;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M8 5h34v31H8m34-24h10l9 13v11H42M2 14h18M2 22h12M2 36h9m11 0h25"/><circle cx="17" cy="37" r="6"/><circle cx="51" cy="37" r="6"/></svg>
+     <span>Сниженный тариф доставки — при заказе от <span id="rr-delivery-threshold" style="color:#c54b0b;white-space:nowrap">1 000 ₽</span></span>
+    </div>
+    <p id="rr-delivery-note" style="margin:10px 0 0;font-size:14px;line-height:1.45;color:#624733">Для Булгаково сниженный тариф действует от 3 000 ₽. Заказы на меньшую сумму доставляем по повышенному тарифу. Выберите населённый пункт, чтобы узнать стоимость.</p>
    </div>
-   <details><summary>Посмотреть все тарифы</summary><ul><li><strong>Осоргино</strong>: 100 ₽, бесплатно от 2 000 ₽.</li>
-<li><strong>Дубрава, Таптыково, Енгалышево, Кляшево</strong>: 150 ₽, бесплатно от 3 000 ₽.</li>
-<li><strong>Нижегородка</strong>: 250 ₽, бесплатно от 4 000 ₽.</li>
-<li><strong>Зубово</strong>: 300 ₽, бесплатно от 4 000 ₽.</li>
-<li><strong>Фомичево и Булгаково</strong>: стоимость зависит от погоды. Уточнит оператор.</li></ul></details>
+   <div id="rr-delivery-result" role="status" aria-atomic="true" hidden>
+    <div class="rr-delivery-rate"><span id="rr-delivery-low-label"></span><strong id="rr-delivery-low"></strong></div>
+    <div class="rr-delivery-rate"><span id="rr-delivery-fee-label"></span><strong id="rr-delivery-fee"></strong></div>
+    <div class="rr-delivery-rate rr-delivery-free-rate"><span id="rr-delivery-free-label"></span><strong>Бесплатно</strong></div>
+   </div>
+   <details><summary>Посмотреть все тарифы</summary><ul><li><strong>Осоргино</strong>: менее 1 000 ₽ — 250 ₽; от 1 000 ₽ — 150 ₽; от 2 500 ₽ — бесплатно.</li>
+<li><strong>Дубрава</strong>: менее 1 000 ₽ — 450 ₽; от 1 000 ₽ — 300 ₽; от 3 500 ₽ — бесплатно.</li>
+<li><strong>Таптыково</strong>: менее 1 000 ₽ — 450 ₽; от 1 000 ₽ — 300 ₽; от 3 500 ₽ — бесплатно.</li>
+<li><strong>Енгалышево</strong>: менее 1 000 ₽ — 350 ₽; от 1 000 ₽ — 200 ₽; от 3 500 ₽ — бесплатно.</li>
+<li><strong>Кляшево</strong>: менее 1 000 ₽ — 500 ₽; от 1 000 ₽ — 350 ₽; от 4 500 ₽ — бесплатно.</li>
+<li><strong>Нижегородка</strong>: менее 1 000 ₽ — 500 ₽; от 1 000 ₽ — 350 ₽; от 4 500 ₽ — бесплатно.</li>
+<li><strong>Зубово</strong>: менее 1 000 ₽ — 550 ₽; от 1 000 ₽ — 400 ₽; от 5 000 ₽ — бесплатно.</li>
+<li><strong>Фомичево</strong>: менее 1 000 ₽ — 550 ₽; от 1 000 ₽ — 400 ₽; от 5 000 ₽ — бесплатно.</li>
+<li><strong>Булгаково</strong>: менее 3 000 ₽ — 650 ₽; от 3 000 ₽ — 500 ₽; от 6 500 ₽ — бесплатно.</li></ul></details>
   
   </div>
  </div>
@@ -329,18 +341,25 @@ html{scroll-behavior:smooth}
 (function(){
  const town=document.getElementById('rr-delivery-town');
  const result=document.getElementById('rr-delivery-result');
+ const threshold=document.getElementById('rr-delivery-threshold');
+ const note=document.getElementById('rr-delivery-note');
+ const lowLabel=document.getElementById('rr-delivery-low-label');
+ const low=document.getElementById('rr-delivery-low');
+ const feeLabel=document.getElementById('rr-delivery-fee-label');
  const fee=document.getElementById('rr-delivery-fee');
- const free=document.getElementById('rr-delivery-free');
- const call=document.getElementById('rr-delivery-call');
+ const freeLabel=document.getElementById('rr-delivery-free-label');
  const rub=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
  function showDelivery(){
    const selected=town.selectedOptions[0];
    result.hidden=!town.value;
+   note.hidden=!result.hidden;
+   threshold.textContent=rub(result.hidden?1000:selected.dataset.threshold);
    if(result.hidden)return;
-   const fixed=!!selected.dataset.fee;
-   fee.textContent=fixed?'Доставка '+rub(selected.dataset.fee):'Стоимость зависит от погоды';
-   free.textContent=fixed?'Бесплатно при заказе от '+rub(selected.dataset.free):'Стоимость уточнит оператор.';
-   call.hidden=fixed;
+   lowLabel.textContent='Заказ менее '+rub(selected.dataset.threshold);
+   low.textContent=rub(selected.dataset.lowFee);
+   feeLabel.textContent='Заказ от '+rub(selected.dataset.threshold);
+   fee.textContent=rub(selected.dataset.fee);
+   freeLabel.textContent='Заказ от '+rub(selected.dataset.free);
  }
  town.addEventListener('change',showDelivery);
  window.addEventListener('pageshow',showDelivery);
