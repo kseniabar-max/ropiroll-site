@@ -79,7 +79,7 @@ const careersBlock = `
 <div class="rr-terms"><div><small>График</small><strong>2/2 или 3/3</strong></div><div><small>Оплата</small><strong>300 ₽/час</strong></div></div>
 <p>Осоргино, ул. Новая, 2/1</p>
 
-<a class="rr-call" href="tel:+79874928568" aria-label="Позвонить по вакансии">☎ &nbsp;8 (987) 492-85-68</a>
+<a class="rr-call" href="tel:+79632375357" aria-label="Позвонить по вакансии">☎ &nbsp;+7 (963) 237-53-57</a>
 <img src="/api/careers-team.webp" alt="Команда поваров РопиРолл" loading="lazy" width="1672" height="941">
 </section>`;
 for (const key of ['news','combo']) {
